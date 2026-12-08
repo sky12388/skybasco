@@ -1238,6 +1238,51 @@ a {
   gap: 10px;
 }
 
+.upgrade-callout {
+  border-radius: 18px;
+  padding: 22px 26px;
+  margin-bottom: 24px;
+  border: 1.5px solid rgba(52, 211, 153, 0.45);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(56, 189, 248, 0.08));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.upgrade-callout-copy {
+  flex: 1 1 520px;
+}
+
+.upgrade-pill {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #34d399;
+  margin-bottom: 6px;
+}
+
+.upgrade-callout-copy h3 {
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.upgrade-callout-copy p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.upgrade-callout-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
 /* Unlock & Payment Panel */
 .unlock-panel {
   border-radius: 22px;
