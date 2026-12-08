@@ -967,6 +967,157 @@ a {
   color: var(--text-muted);
 }
 
+/* Unlock & Payment Panel */
+.unlock-panel {
+  border-radius: 22px;
+  padding: 32px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.unlock-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+}
+
+.unlock-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent-1) 18%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-1) 45%, transparent);
+  color: var(--accent-1);
+  margin-bottom: 8px;
+}
+
+.unlock-header h3 {
+  font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+  font-weight: 800;
+  margin: 0 0 4px;
+}
+
+.bank-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.bank-item {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+
+.bank-copy-row {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.bank-email-row {
+  grid-column: span 2;
+}
+
+.bank-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.bank-val {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.bank-val small {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.highlight-price {
+  color: #34d399;
+}
+
+.bank-acct {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--accent-1);
+  background: none;
+  padding: 0;
+}
+
+.mono-email {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.94rem;
+}
+
+.unlock-steps-title {
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent-1);
+}
+
+.unlock-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.unlock-step-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.step-num {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--accent-1);
+  letter-spacing: 0.08em;
+}
+
+.unlock-step-card h4 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.unlock-step-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
 /* About Card */
 .about-card {
   border-radius: 20px;
@@ -1046,8 +1197,13 @@ a {
   .nav-links { display: none; }
   .feature-grid,
   .platform-grid,
-  .download-banner {
+  .download-banner,
+  .bank-grid,
+  .unlock-steps-grid {
     grid-template-columns: 1fr;
+  }
+  .bank-email-row {
+    grid-column: span 1;
   }
   .mixer-strips {
     grid-template-columns: repeat(4, minmax(0, 1fr));
