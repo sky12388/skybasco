@@ -5,7 +5,7 @@ set -euo pipefail
 # Developed by Sky Walker Consortium (https://smartassist.asia)
 
 VERSION="1.0.0"
-REPO="sky12388/skywalkerbasco"
+REPO="sky12388/skybasco"
 DEB_URL="https://github.com/${REPO}/releases/download/v${VERSION}/SkyWalkerBasco_${VERSION}_amd64.deb"
 
 echo "============================================================"
@@ -49,7 +49,7 @@ case "$OS" in
     echo "    3. Inside the openbasco folder run:   npm install && npm run tauri build -- --bundles dmg"
     echo "    4. Open the generated .dmg in:        src-tauri/target/release/bundle/dmg/"
     echo ""
-    echo "  Visit https://sky12388.github.io/skywalkerbasco/ for updates."
+    echo "  Visit https://sky12388.github.io/skybasco/ for updates."
     ;;
   *)
     echo "Unsupported OS: ${OS}. For Windows 10/11, download the .exe installer from:"
