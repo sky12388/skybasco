@@ -261,3 +261,105 @@ document.querySelectorAll(".copy-cli-btn").forEach((btn) => {
     }
   });
 });
+
+// Live Footer Stats: Real-Time GitHub Releases Downloads + Session-Guarded Visitor Counter
+(function initFooterStats() {
+  const visitorsEl = document.getElementById("statVisitors");
+  const downloadsEl = document.getElementById("statDownloads");
+  const breakdownEl = document.getElementById("statDownloadsBreakdown");
+  const downloadsPill = document.getElementById("statDownloadsPill");
+
+  const fmt = (n) => Number(n || 0).toLocaleString();
+
+  // 1. Live Page Visitors Counter (CounterAPI — increments once per browser session)
+  if (visitorsEl) {
+    const VISIT_KEY = "swk_visit_counted_v1";
+    const VISIT_CACHE = "swk_visit_count_cache";
+    const alreadyCounted = sessionStorage.getItem(VISIT_KEY) === "1";
+    const endpoint = alreadyCounted
+      ? "https://api.counterapi.dev/v1/skybasco-smartassist-asia/visits/"
+      : "https://api.counterapi.dev/v1/skybasco-smartassist-asia/visits/up";
+
+    const cachedVisits = localStorage.getItem(VISIT_CACHE);
+    if (cachedVisits) visitorsEl.textContent = fmt(cachedVisits);
+
+    fetch(endpoint)
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error("counter err"))))
+      .then((data) => {
+        const count = typeof data.count === "number" ? data.count : Number(data.count || 0);
+        if (!alreadyCounted) sessionStorage.setItem(VISIT_KEY, "1");
+        localStorage.setItem(VISIT_CACHE, String(count));
+        visitorsEl.textContent = fmt(count);
+      })
+      .catch(() => {
+        if (!cachedVisits) visitorsEl.textContent = "1";
+      });
+  }
+
+  // 2. Real-Time Total Downloads Counter (GitHub Releases API with 5-minute localStorage cache)
+  if (downloadsEl) {
+    const DL_CACHE_KEY = "swk_gh_downloads_cache_v1";
+    const TTL_MS = 5 * 60 * 1000;
+
+    const renderDownloads = (stats) => {
+      downloadsEl.textContent = fmt(stats.total);
+      const parts = [];
+      if (stats.win > 0) parts.push(`Win ${fmt(stats.win)}`);
+      if (stats.linux > 0) parts.push(`Linux ${fmt(stats.linux)}`);
+      if (stats.other > 0) parts.push(`Other ${fmt(stats.other)}`);
+      if (breakdownEl && parts.length > 0) {
+        breakdownEl.textContent = `(${parts.join(" • ")})`;
+      }
+      if (downloadsPill && parts.length > 0) {
+        downloadsPill.title = `Total Installer Downloads: ${fmt(stats.total)} — ${parts.join(", ")}`;
+      }
+    };
+
+    let cached = null;
+    try {
+      cached = JSON.parse(localStorage.getItem(DL_CACHE_KEY) || "null");
+    } catch {}
+
+    if (cached && typeof cached.total === "number") {
+      renderDownloads(cached);
+      if (Date.now() - cached.ts < TTL_MS) return;
+    }
+
+    fetch("https://api.github.com/repos/sky12388/skybasco/releases", {
+      headers: { Accept: "application/vnd.github+json" },
+    })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error("gh rate limit"))))
+      .then((releases) => {
+        if (!Array.isArray(releases)) return;
+        let total = 0;
+        let win = 0;
+        let linux = 0;
+        let other = 0;
+        for (const rel of releases) {
+          if (!Array.isArray(rel.assets)) continue;
+          for (const asset of rel.assets) {
+            const name = String(asset.name || "").toLowerCase();
+            const count = Number(asset.download_count || 0);
+            if (name.endsWith(".exe") || name.endsWith(".msi")) {
+              win += count;
+              total += count;
+            } else if (name.endsWith(".deb")) {
+              linux += count;
+              total += count;
+            } else if (name.endsWith(".zip")) {
+              other += count;
+              total += count;
+            }
+          }
+        }
+        const stats = { total, win, linux, other, ts: Date.now() };
+        try {
+          localStorage.setItem(DL_CACHE_KEY, JSON.stringify(stats));
+        } catch {}
+        renderDownloads(stats);
+      })
+      .catch(() => {
+        if (!cached) downloadsEl.textContent = "0";
+      });
+  }
+})();

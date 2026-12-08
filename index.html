@@ -4,7 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SkyWalkerBasco — Stage-Grade Karaoke & MIDI Player | Sky Walker Consortium</title>
-  <meta name="description" content="SkyWalkerBasco is the modern cross-platform successor to VanBasco's Karaoke Player. Built in Rust + Tauri v2 with 16-Channel Stage MIDI Mixer, Studio 10-Band DSP, smooth teleprompter lyrics, Multi-Singer Profiles, and Skywalker RGB Glassmorphism." />
+  <meta name="description" content="SkyWalkerBasco is the modern cross-platform successor to VanBasco's Karaoke Player. Built in Rust + Tauri v2 with Offline AI 6-Stem MP3 Channel Splitter, 16-Channel Stage MIDI Mixer, Studio 10-Band DSP, smooth teleprompter lyrics, Multi-Singer Profiles, and Skywalker RGB Glassmorphism." />
+  <link rel="canonical" href="https://skybasco.smartassist.asia/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://skybasco.smartassist.asia/" />
+  <meta property="og:title" content="SkyBasco — Play MIDI &amp; Original MP3s Like a Live Multi-Track Band" />
+  <meta property="og:description" content="Offline AI 6-Stem MP3 Channel Splitter, 16-Channel Stage MIDI Mixer, SoundFont engine, and 10-Band Studio DSP by Sky Walker Consortium." />
+  <meta property="og:image" content="https://skybasco.smartassist.asia/assets/icon.png" />
   <link rel="icon" type="image/png" href="assets/icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -360,9 +366,9 @@
           <div class="cli-card glass-btn-card">
             <div class="cli-card-head">
               <span class="dl-os">🐧 Download for Linux .deb (Debian / Ubuntu) — v1.2.0</span>
-              <button class="mini-btn copy-cli-btn" data-copy="curl -fsSL https://sky12388.github.io/skybasco/install.sh | bash">Copy</button>
+              <button class="mini-btn copy-cli-btn" data-copy="curl -fsSL https://skybasco.smartassist.asia/install.sh | bash">Copy</button>
             </div>
-            <pre class="cli-code"><code>curl -fsSL https://sky12388.github.io/skybasco/install.sh | bash</code></pre>
+            <pre class="cli-code"><code>curl -fsSL https://skybasco.smartassist.asia/install.sh | bash</code></pre>
             <span class="cli-hint">Downloads &amp; installs <code>SkyBasco_1.2.0_amd64.deb</code> automatically via <code>apt</code>, or <a href="https://github.com/sky12388/skybasco/releases/download/v1.2.0/SkyBasco_1.2.0_amd64.deb" class="link-rgb" download>download v1.2.0 .deb directly</a>.</span>
           </div>
 
@@ -374,9 +380,9 @@
           <div class="cli-card glass-btn-card">
             <div class="cli-card-head">
               <span class="dl-os">🍎 macOS (Apple Silicon &amp; Intel) — Terminal CLI</span>
-              <button class="mini-btn copy-cli-btn" data-copy="curl -fsSL https://sky12388.github.io/skybasco/install.sh | bash">Copy</button>
+              <button class="mini-btn copy-cli-btn" data-copy="curl -fsSL https://skybasco.smartassist.asia/install.sh | bash">Copy</button>
             </div>
-            <pre class="cli-code"><code>curl -fsSL https://sky12388.github.io/skybasco/install.sh | bash</code></pre>
+            <pre class="cli-code"><code>curl -fsSL https://skybasco.smartassist.asia/install.sh | bash</code></pre>
             <span class="cli-hint">Guided CoreAudio / CoreMIDI terminal setup for Apple Silicon (M1–M4) &amp; Intel Macs.</span>
           </div>
         </div>
@@ -589,6 +595,19 @@
   </main>
 
   <footer class="footer container">
+    <div class="footer-stats-bar" aria-label="Live Site Statistics">
+      <div class="stat-pill glass-surface" title="Total unique page visits">
+        <span class="stat-icon" aria-hidden="true">👁️</span>
+        <span class="stat-label">Total Visitors</span>
+        <strong class="stat-value" id="statVisitors">—</strong>
+      </div>
+      <div class="stat-pill glass-surface" id="statDownloadsPill" title="Total installer downloads across all GitHub Releases">
+        <span class="stat-icon" aria-hidden="true">⬇️</span>
+        <span class="stat-label">Total Downloads</span>
+        <strong class="stat-value" id="statDownloads">—</strong>
+        <span class="stat-breakdown" id="statDownloadsBreakdown"></span>
+      </div>
+    </div>
     <p>© 2026 <strong>Sky Walker Consortium</strong> (<a href="https://smartassist.asia" target="_blank" rel="noopener noreferrer">smartassist.asia</a>). Crafted by Sky Walker.</p>
     <p class="footer-note">SkyWalkerBasco is an independent next-generation karaoke & MIDI workstation.</p>
   </footer>
