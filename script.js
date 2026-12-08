@@ -449,7 +449,7 @@ document.querySelectorAll(".copy-cli-btn").forEach((btn) => {
             } else if (name.endsWith(".deb")) {
               linux += count;
               total += count;
-            } else if (name.endsWith(".zip")) {
+            } else if (name.endsWith(".apk") || name.endsWith(".zip")) {
               other += count;
               total += count;
             }
