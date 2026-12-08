@@ -1785,3 +1785,116 @@ a {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* Feature Request & Suggestions Section */
+.suggestion-card {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 32px;
+  border-radius: 24px;
+}
+
+.suggestion-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.suggestion-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.suggestion-form .modal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.suggestion-form .opt-tag {
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.suggestion-form .req-star {
+  color: #f43f5e;
+}
+
+.suggestion-form input,
+.suggestion-form select,
+.suggestion-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: rgba(5, 8, 18, 0.72);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+[data-mode="light"] .suggestion-form input,
+[data-mode="light"] .suggestion-form select,
+[data-mode="light"] .suggestion-form textarea {
+  background: rgba(255, 255, 255, 0.92);
+  color: #0f172a;
+}
+
+.suggestion-form input:focus,
+.suggestion-form select:focus,
+.suggestion-form textarea:focus {
+  border-color: var(--accent-1);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+}
+
+.suggestion-form textarea {
+  resize: vertical;
+  min-height: 112px;
+}
+
+.suggestion-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.suggestion-hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.suggestion-feedback {
+  padding: 14px 16px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.suggestion-feedback.success {
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  color: #6ee7b7;
+}
+
+.suggestion-feedback.error {
+  background: rgba(244, 63, 94, 0.16);
+  border: 1px solid rgba(251, 113, 133, 0.45);
+  color: #fda4af;
+}
+
+@media (max-width: 720px) {
+  .suggestion-card {
+    padding: 22px 18px;
+  }
+  .suggestion-grid {
+    grid-template-columns: 1fr;
+  }
+}

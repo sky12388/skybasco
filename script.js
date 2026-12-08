@@ -466,3 +466,81 @@ document.querySelectorAll(".copy-cli-btn").forEach((btn) => {
       });
   }
 })();
+
+// Feature Request & Suggestions — Zero-Backend FormSubmit AJAX Submission
+(function initSuggestionForm() {
+  const form = document.getElementById("suggestionForm");
+  if (!form) return;
+
+  const submitBtn = document.getElementById("sugSubmitBtn");
+  const feedbackEl = document.getElementById("sugFeedback");
+  const nameInput = document.getElementById("sugName");
+  const emailInput = document.getElementById("sugEmail");
+  const platformInput = document.getElementById("sugPlatform");
+  const typeInput = document.getElementById("sugType");
+  const messageInput = document.getElementById("sugMessage");
+
+  function showFeedback(type, text) {
+    if (!feedbackEl) return;
+    feedbackEl.hidden = false;
+    feedbackEl.className = `suggestion-feedback ${type}`;
+    feedbackEl.textContent = text;
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const honey = form.querySelector('input[name="_honey"]');
+    if (honey && honey.value) return;
+
+    const message = (messageInput?.value || "").trim();
+    if (!message) {
+      showFeedback("error", "Please enter your suggestion or feature idea before sending.");
+      messageInput?.focus();
+      return;
+    }
+
+    const originalHtml = submitBtn ? submitBtn.innerHTML : "";
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = "<span>Sending...</span>";
+    }
+    if (feedbackEl) feedbackEl.hidden = true;
+
+    try {
+      const res = await fetch("https://formsubmit.co/ajax/skywalker.co@protonmail.me", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          _subject: "SkyBasco Feature Request",
+          _template: "table",
+          _captcha: "false",
+          name: (nameInput?.value || "").trim() || "Anonymous Musician",
+          email: (emailInput?.value || "").trim() || "Not provided",
+          platform: platformInput?.value || "General / All Platforms",
+          request_type: typeInput?.value || "New Stage Feature",
+          message,
+        }),
+      });
+
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      form.reset();
+      showFeedback(
+        "success",
+        "✓ Thank you! Your suggestion has been sent directly to the SkyBasco dev team."
+      );
+    } catch {
+      showFeedback(
+        "error",
+        "Could not send right now — please email skywalker.co@protonmail.me directly."
+      );
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalHtml;
+      }
+    }
+  });
+})();

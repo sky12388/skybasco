@@ -42,8 +42,9 @@
         <a href="#stage-demo">Live Stage</a>
         <a href="#platforms">Platforms</a>
         <a href="#download">Download</a>
-        <a href="#about">About</a>
         <a href="#operation-guide">Operation Guide</a>
+        <a href="#suggestions">Suggestions</a>
+        <a href="#about">About</a>
       </nav>
 
       <div class="nav-controls">
@@ -712,6 +713,79 @@
             <span class="credit-val">Rust • Tauri v2 • RustySynth • CPAL • SQLite • React + TypeScript</span>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Feature Request & Suggestions Section (Zero-Backend FormSubmit AJAX) -->
+    <section id="suggestions" class="section container">
+      <div class="section-head">
+        <span class="section-eyebrow">BUILT WITH REAL MUSICIANS</span>
+        <h2 class="section-title">Feature Requests &amp; Stage Suggestions</h2>
+        <p class="section-sub">
+          Have an idea for a new stage tool, foot pedal shortcut, mixer control, or tablet feature? Send it directly to the SkyBasco dev team — we read every message.
+        </p>
+      </div>
+
+      <div class="suggestion-card rgb-frame glass-surface">
+        <form id="suggestionForm" class="suggestion-form" novalidate>
+          <!-- Honeypot spam trap -->
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
+
+          <div class="suggestion-grid">
+            <label class="modal-field">
+              <span>Name / Stage Name <small class="opt-tag">(optional)</small></span>
+              <input type="text" id="sugName" name="name" placeholder="e.g. DJ Amir / Sarah" autocomplete="name" />
+            </label>
+
+            <label class="modal-field">
+              <span>Email <small class="opt-tag">(optional — if you'd like a reply)</small></span>
+              <input type="email" id="sugEmail" name="email" placeholder="e.g. musician@example.com" autocomplete="email" />
+            </label>
+
+            <label class="modal-field">
+              <span>Device / Platform</span>
+              <select id="sugPlatform" name="platform">
+                <option value="Windows PC">Windows PC</option>
+                <option value="Linux">Linux</option>
+                <option value="Android Tablet">Android Tablet</option>
+                <option value="iPadOS">iPadOS</option>
+                <option value="General / All Platforms" selected>General / All Platforms</option>
+              </select>
+            </label>
+
+            <label class="modal-field">
+              <span>Request Type</span>
+              <select id="sugType" name="request_type">
+                <option value="New Stage Feature" selected>New Stage Feature</option>
+                <option value="6-Stem AI / Audio Improvement">6-Stem AI / Audio Improvement</option>
+                <option value="Hardware / Mixer / Pedal Support">Hardware / Mixer / Pedal Support</option>
+                <option value="UI / UX Polish">UI / UX Polish</option>
+                <option value="Bug Report">Bug Report</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="modal-field suggestion-textarea-wrap">
+            <span>Your Suggestion / Feature Idea <strong class="req-star">*</strong></span>
+            <textarea
+              id="sugMessage"
+              name="message"
+              rows="4"
+              required
+              placeholder="Describe the stage feature, hardware workflow, or improvement you'd love to see in SkyBasco..."
+            ></textarea>
+          </label>
+
+          <div class="suggestion-actions">
+            <button type="submit" id="sugSubmitBtn" class="btn-rgb btn-lg">
+              <span>Send Suggestion</span>
+              <span class="arrow">→</span>
+            </button>
+            <span class="suggestion-hint">Delivered directly to <code>skywalker.co@protonmail.me</code> • Zero spam, no account required.</span>
+          </div>
+
+          <div id="sugFeedback" class="suggestion-feedback" role="status" aria-live="polite" hidden></div>
+        </form>
       </div>
     </section>
   </main>
