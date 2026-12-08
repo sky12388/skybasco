@@ -49,7 +49,7 @@
         <button id="modeToggle" class="btn-icon" title="Toggle Dark / Light Stage Mode" aria-label="Toggle Dark or Light Mode">
           <span class="mode-icon">☀</span>
         </button>
-        <a href="#download" class="btn-rgb btn-sm">Download v1.0</a>
+        <a href="#download" class="btn-rgb btn-sm">Download v1.1</a>
       </div>
     </div>
   </header>
@@ -60,7 +60,7 @@
       <div class="hero-copy">
         <div class="pill-badge rgb-border">
           <span class="pulse-dot"></span>
-          <span>v1.0.0 Release • Windows 10/11 • Linux • macOS</span>
+          <span>v1.1.0 Release • Android APK • Windows 10/11 • Linux • macOS</span>
         </div>
 
         <h1 class="hero-title">
@@ -228,13 +228,29 @@
     <section id="platforms" class="section container">
       <div class="section-head">
         <span class="section-eyebrow">CROSS-PLATFORM ARCHITECTURE</span>
-        <h2 class="section-title">One Rust Engine. Every Desktop OS.</h2>
+        <h2 class="section-title">One Rust Engine. Desktop &amp; Android Stage Ready.</h2>
         <p class="section-sub">
           Zero external runtime headaches — bundled General MIDI SoundFont (<code>TimGM6mb.sf2</code>), SQLite database, and native OS audio out of the box.
         </p>
       </div>
 
       <div class="platform-grid">
+        <div class="platform-card glass-surface rgb-border-subtle">
+          <div class="plat-head">
+            <span class="plat-icon">📱</span>
+            <div>
+              <h3>Android Tablet &amp; Phone</h3>
+              <span class="plat-tag ready">Standalone APK Ready</span>
+            </div>
+          </div>
+          <ul class="plat-list">
+            <li>Signed Standalone APK (<code>SkyBasco_1.1.0_android_arm64.apk</code>)</li>
+            <li>Native Oboe low-latency audio &amp; bundled <code>TimGM6mb.sf2</code> SoundFont</li>
+            <li>Touch-First Tablet Mode, Swipe Navigation &amp; Bluetooth Foot Pedal</li>
+            <li>Requires Android 7.0+ (API 24+, 64-bit <code>arm64-v8a</code>)</li>
+          </ul>
+        </div>
+
         <div class="platform-card glass-surface rgb-border-subtle">
           <div class="plat-head">
             <span class="plat-icon">🪟</span>
@@ -244,7 +260,7 @@
             </div>
           </div>
           <ul class="plat-list">
-            <li>NSIS Setup Installer (<code>SkyWalkerBasco_1.0.0_x64-setup.exe</code>)</li>
+            <li>NSIS Setup Installer (<code>SkyBasco_1.0.0_x64-setup.exe</code>)</li>
             <li>Native WASAPI low-latency audio & Windows MIDI Out</li>
             <li>Bundled <code>TimGM6mb.sf2</code> General MIDI SoundFont (zero setup)</li>
             <li>Automatic <code>.mid</code> / <code>.kar</code> / <code>.rmi</code> file associations</li>
@@ -256,13 +272,13 @@
             <span class="plat-icon">🐧</span>
             <div>
               <h3>Linux (Debian / Ubuntu)</h3>
-              <span class="plat-tag ready">Package Ready</span>
+              <span class="plat-tag ready">v1.1.0 Ready</span>
             </div>
           </div>
           <ul class="plat-list">
-            <li>Native Debian Package (<code>skywalkerbasco_1.0.0_amd64.deb</code>)</li>
+            <li>Native Debian Package (<code>SkyBasco_1.1.0_amd64.deb</code>)</li>
             <li>ALSA / PipeWire low-latency audio & external MIDI Out</li>
-            <li>Full offline WAV & LAME MP3 Studio Export</li>
+            <li>Full offline WAV & LAME MP3 Studio Export + Wi-Fi Stage Band Mirror</li>
             <li>Tested on Debian 13 (Trixie) & Ubuntu 24.04+</li>
           </ul>
         </div>
@@ -290,14 +306,19 @@
       <div class="download-banner rgb-frame glass-surface">
         <div class="download-copy">
           <span class="section-eyebrow">GET STARTED IN SECONDS</span>
-          <h2>Download SkyWalkerBasco v1.0.0</h2>
+          <h2>Download SkyBasco v1.1.0</h2>
           <p>
             Ready to play out of the box with bundled <code>TimGM6mb.sf2</code> SoundFont, 16-Channel Stage MIDI Mixer,
-            and Studio 10-Band DSP engine.
+            Studio 10-Band DSP, ChordPro Auto-Transpose, and Touch-First Android Tablet Mode.
           </p>
         </div>
 
         <div class="download-cards">
+          <a href="https://github.com/sky12388/skybasco/releases/download/v1.1.0/SkyBasco_1.1.0_android_arm64.apk" class="dl-btn rgb-border" download>
+            <span class="dl-os">📱 Android Tablet / Phone (Standalone APK)</span>
+            <span class="dl-file">SkyBasco_1.1.0_android_arm64.apk • 15 MB • Android 7.0+ (arm64-v8a)</span>
+          </a>
+
           <a href="https://github.com/sky12388/skybasco/releases/download/v1.0.0/SkyBasco_1.0.0_x64-setup.exe" class="dl-btn rgb-border" download>
             <span class="dl-os">🪟 Windows 10 / 11 (x64 Installer)</span>
             <span class="dl-file">SkyBasco_1.0.0_x64-setup.exe • 8.2 MB • 10 Songs Included</span>
@@ -309,7 +330,7 @@
               <button class="mini-btn copy-cli-btn" data-copy="curl -fsSL https://sky12388.github.io/skybasco/install.sh | bash">Copy</button>
             </div>
             <pre class="cli-code"><code>curl -fsSL https://sky12388.github.io/skybasco/install.sh | bash</code></pre>
-            <span class="cli-hint">Downloads &amp; installs <code>SkyBasco_1.0.0_amd64.deb</code> automatically via <code>apt</code>, or <a href="https://github.com/sky12388/skybasco/releases/download/v1.0.0/SkyBasco_1.0.0_amd64.deb" class="link-rgb" download>download .deb directly</a>.</span>
+            <span class="cli-hint">Downloads &amp; installs <code>SkyBasco_1.1.0_amd64.deb</code> automatically via <code>apt</code>, or <a href="https://github.com/sky12388/skybasco/releases/download/v1.1.0/SkyBasco_1.1.0_amd64.deb" class="link-rgb" download>download .deb directly</a>.</span>
           </div>
 
           <div class="cli-card glass-btn-card">
