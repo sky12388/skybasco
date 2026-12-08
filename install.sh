@@ -6,7 +6,7 @@ set -euo pipefail
 
 VERSION="1.0.0"
 REPO="sky12388/skybasco"
-DEB_URL="https://github.com/${REPO}/releases/download/v${VERSION}/SkyWalkerBasco_${VERSION}_amd64.deb"
+DEB_URL="https://github.com/${REPO}/releases/download/v${VERSION}/SkyBasco_${VERSION}_amd64.deb"
 
 echo "============================================================"
 echo "  ♫ SkyWalkerBasco v${VERSION} — CLI Installer"
@@ -22,7 +22,7 @@ case "$OS" in
     echo "[1/3] Detected Linux (${ARCH})"
     if command -v apt >/dev/null 2>&1; then
       TMP_DEB="$(mktemp /tmp/SkyWalkerBasco_XXXXXX.deb)"
-      echo "[2/3] Downloading SkyWalkerBasco_${VERSION}_amd64.deb..."
+      echo "[2/3] Downloading SkyBasco_${VERSION}_amd64.deb..."
       curl -fL --progress-bar -o "$TMP_DEB" "$DEB_URL"
       echo "[3/3] Installing via apt (sudo password may be prompted)..."
       sudo apt install -y "$TMP_DEB"
@@ -53,7 +53,7 @@ case "$OS" in
     ;;
   *)
     echo "Unsupported OS: ${OS}. For Windows 10/11, download the .exe installer from:"
-    echo "  https://github.com/${REPO}/releases/download/v${VERSION}/SkyWalkerBasco_${VERSION}_x64-setup.exe"
+    echo "  https://github.com/${REPO}/releases/download/v${VERSION}/SkyBasco_${VERSION}_x64-setup.exe"
     exit 1
     ;;
 esac
