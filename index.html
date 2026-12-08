@@ -377,9 +377,36 @@
             <span class="cli-hint">Downloads &amp; installs <code>SkyBasco_1.2.1_amd64.deb</code> automatically via <code>apt</code>, or <a href="https://github.com/sky12388/skybasco/releases/download/v1.2.1/SkyBasco_1.2.1_amd64.deb" class="link-rgb" download>download v1.2.1 .deb directly</a>.</span>
           </div>
 
-          <div class="dl-btn glass-btn-card" style="opacity:0.65;cursor:not-allowed;" aria-disabled="true">
-            <span class="dl-os">📱 Android Tablet / Phone (APK) — Coming Soon</span>
-            <span class="dl-file">Download temporarily paused while we polish the Android release</span>
+          <div class="dl-stack">
+            <div class="dl-btn glass-btn-card" style="opacity:0.72;cursor:not-allowed;" aria-disabled="true">
+              <div class="apk-head-row">
+                <span class="dl-os">📱 Android Tablet / Phone (APK) — Coming Soon</span>
+                <span class="apk-trust-badge">✓ Verified Official Build • 100% Offline &amp; Ad-Free (Sky Walker Consortium)</span>
+              </div>
+              <span class="dl-file">Download temporarily paused while we finalize the v1.3.0 Stage Tablet APK</span>
+            </div>
+
+            <!-- Reassuring 3-Step Android APK Sideloading Guide -->
+            <details class="apk-guide-card glass-surface rgb-border-subtle">
+              <summary class="apk-guide-summary">
+                <span>📋 How to Install the Android Tablet APK (60 Seconds — 3 Easy Steps)</span>
+                <span class="apk-guide-chevron">▾</span>
+              </summary>
+              <ol class="apk-guide-steps">
+                <li>
+                  <strong>Step 1 — Confirm Download:</strong> When Chrome or Android shows <em>"File might be harmful"</em>, tap <strong>Download anyway</strong> (this is a standard Android browser notice for direct developer <code>.apk</code> files).
+                </li>
+                <li>
+                  <strong>Step 2 — Allow Browser / Files Permission:</strong> Tap the downloaded <code>SkyBasco</code> <code>.apk</code>. When prompted <em>"Your tablet is not allowed to install unknown apps"</em>, tap <strong>Settings</strong>, toggle <strong>Allow from this source</strong> ON, then tap <strong>Back → Install</strong>.
+                </li>
+                <li>
+                  <strong>Step 3 — Bypass Play Protect / Samsung Auto Blocker:</strong> If <em>Google Play Protect</em> appears, tap <strong>More details → Install anyway</strong>.
+                  <div class="apk-samsung-tip">
+                    <strong>Samsung Galaxy Tab Tip:</strong> If installation is blocked, temporarily toggle off <strong>Auto Blocker</strong> under <em>Settings → Security and privacy</em>, install SkyBasco, then turn it back on anytime.
+                  </div>
+                </li>
+              </ol>
+            </details>
           </div>
 
           <div class="cli-card glass-btn-card">
@@ -419,6 +446,13 @@
               <strong>Linux (Debian / Ubuntu):</strong> Download <code>SkyBasco_1.2.1_amd64.deb</code> and install via terminal:
               <pre class="cli-code guide-code"><code>sudo dpkg -i SkyBasco_1.2.1_amd64.deb</code></pre>
               Or run our 1-line installer: <code>curl -fsSL https://skybasco.smartassist.asia/install.sh | bash</code>.
+            </li>
+            <li>
+              <strong>Android Tablet APK (3 Easy Steps • 60 Seconds):</strong>
+              <span class="apk-trust-inline">✓ Verified Official Build • 100% Offline &amp; Ad-Free (Sky Walker Consortium)</span><br />
+              <strong>1)</strong> Tap <strong>Download anyway</strong> if Chrome shows <em>"File might be harmful"</em>.
+              <strong>2)</strong> Open the <code>.apk</code> → tap <strong>Settings</strong> → enable <strong>Allow from this source</strong> → tap <strong>Back → Install</strong>.
+              <strong>3)</strong> If <em>Google Play Protect</em> appears, tap <strong>More details → Install anyway</strong> (Samsung Galaxy Tab users: temporarily disable <strong>Auto Blocker</strong> under <em>Settings → Security and privacy</em> if blocked).
             </li>
             <li>
               <strong>Zero-Setup Ready:</strong> SkyBasco launches with <code>TimGM6mb.sf2</code> General MIDI SoundFont and 10 sample karaoke tracks pre-indexed automatically.
