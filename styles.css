@@ -321,8 +321,11 @@ a {
   align-items: center;
   justify-content: center;
   gap: 8px;
+  font-family: inherit;
   font-weight: 700;
   color: #060913;
+  border: none;
+  cursor: pointer;
   border-radius: 12px;
   background: linear-gradient(90deg, var(--accent-1), var(--accent-2), var(--accent-3));
   background-size: 200% 200%;
@@ -341,7 +344,10 @@ a {
   align-items: center;
   justify-content: center;
   gap: 8px;
+  font-family: inherit;
   font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
   border-radius: 12px;
   background: var(--bg-elevated);
   border: 1px solid var(--border-strong);
