@@ -173,6 +173,75 @@ setInterval(() => {
   });
 }, 75);
 
+// Interactive 6-Stem MP3 Channel Strip Mockup (Spotlight Section)
+const stemMockupStrips = document.getElementById("stemMockupStrips");
+if (stemMockupStrips) {
+  const stemsDemo = [
+    { code: "CH1 VOCALS", sub: "Lead & Backing", color: "#f59e0b", muted: true, solo: false, energy: 0.82 },
+    { code: "CH2 DRUMS", sub: "Kick, Snare & Hats", color: "#f43f5e", muted: false, solo: false, energy: 0.94 },
+    { code: "CH3 BASS", sub: "Electric & Sub Bass", color: "#22d3ee", muted: false, solo: false, energy: 0.86 },
+    { code: "CH4 GUITAR", sub: "Lead & Rhythm", color: "#10b981", muted: true, solo: false, energy: 0.78 },
+    { code: "CH5 PIANO", sub: "Keys & Rhodes", color: "#a855f7", muted: false, solo: false, energy: 0.68 },
+    { code: "CH6 OTHER", sub: "Strings & Synths", color: "#38bdf8", muted: false, solo: false, energy: 0.58 },
+  ];
+
+  function renderStemMockup() {
+    const anySolo = stemsDemo.some((s) => s.solo);
+    stemMockupStrips.innerHTML = stemsDemo
+      .map((s, i) => {
+        const audible = anySolo ? s.solo && !s.muted : !s.muted;
+        return `
+          <div class="stem-card ${!audible ? "is-muted" : ""}" style="border-color:${audible ? s.color + "66" : "rgba(148,163,184,0.2)"}">
+            <div class="stem-card-top">
+              <span class="stem-code" style="color:${s.color}">${s.code}</span>
+              <span class="stem-dot" style="background:${audible ? s.color : "#334155"};box-shadow:${audible ? "0 0 8px " + s.color : "none"}"></span>
+            </div>
+            <div class="stem-sub">${s.sub}</div>
+            <div class="stem-vu-track">
+              <div class="stem-vu-fill" id="stem-vu-${i}" style="width:${audible ? "45%" : "0%"};background:${s.color}"></div>
+            </div>
+            <div class="stem-btn-row">
+              <button type="button" class="stem-ms-btn ${s.muted ? "active-m" : ""}" data-stem-m="${i}">M</button>
+              <button type="button" class="stem-ms-btn ${s.solo ? "active-s" : ""}" data-stem-s="${i}">S</button>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+
+    stemMockupStrips.querySelectorAll("[data-stem-m]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.getAttribute("data-stem-m"));
+        stemsDemo[idx].muted = !stemsDemo[idx].muted;
+        renderStemMockup();
+      });
+    });
+    stemMockupStrips.querySelectorAll("[data-stem-s]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.getAttribute("data-stem-s"));
+        stemsDemo[idx].solo = !stemsDemo[idx].solo;
+        renderStemMockup();
+      });
+    });
+  }
+
+  renderStemMockup();
+  setInterval(() => {
+    const anySolo = stemsDemo.some((s) => s.solo);
+    stemsDemo.forEach((s, i) => {
+      const el = document.getElementById(`stem-vu-${i}`);
+      if (!el) return;
+      const audible = anySolo ? s.solo && !s.muted : !s.muted;
+      if (!audible) {
+        el.style.width = "0%";
+      } else {
+        const pct = Math.max(14, Math.min(98, Math.round(s.energy * 62 + Math.random() * 40)));
+        el.style.width = `${pct}%`;
+      }
+    });
+  }, 95);
+}
+
 // Copy CLI Install Command Buttons
 document.querySelectorAll(".copy-cli-btn").forEach((btn) => {
   btn.addEventListener("click", () => {

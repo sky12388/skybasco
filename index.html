@@ -49,7 +49,7 @@
         <button id="modeToggle" class="btn-icon" title="Toggle Dark / Light Stage Mode" aria-label="Toggle Dark or Light Mode">
           <span class="mode-icon">☀</span>
         </button>
-        <a href="#download" class="btn-rgb btn-sm">Download v1.1</a>
+        <a href="#download" class="btn-rgb btn-sm">Download v1.2</a>
       </div>
     </div>
   </header>
@@ -60,18 +60,16 @@
       <div class="hero-copy">
         <div class="pill-badge rgb-border">
           <span class="pulse-dot"></span>
-          <span>v1.1.1 Release • Android APK • Windows 10/11 • Linux • macOS</span>
+          <span>NEW IN v1.2.0 • OFFLINE AI 6-STEM MP3 SPLITTER</span>
         </div>
 
         <h1 class="hero-title">
-          The Modern <span class="rgb-text">Stage-Grade</span><br />
-          Successor to VanBasco's MIDI Player with SoundFX
+          Play MIDI &amp; Original MP3s<br />
+          Like a <span class="rgb-text">Live Multi-Track Band</span>
         </h1>
 
         <p class="hero-desc">
-          Engineered from the ground up in <strong>Rust + Tauri v2</strong> for live performers, karaoke hosts, and musicians.
-          Zero-latency SoundFont synthesis, silky bottom-to-top teleprompter lyrics, a 16-Channel Stage MIDI Mixer,
-          10-Band Studio DSP, and Skywalker RGB Glassmorphism.
+          Keep the real studio sound of original MP3s — mute <strong>Vocals, Guitar, Drums, Bass, or Piano</strong> live on stage with built-in offline AI, alongside our 16-Channel MIDI Mixer, SoundFont engine, and 10-Band DSP EQ.
         </p>
 
         <div class="hero-actions">
@@ -152,6 +150,41 @@
           </div>
           <div class="mixer-strips" id="mixerStrips">
             <!-- Populated by script.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flagship Feature Spotlight: Offline AI 6-Stem MP3 Channel Splitter -->
+    <section id="six-stem-spotlight" class="section container">
+      <div class="spotlight-card rgb-frame glass-surface">
+        <div class="spotlight-copy">
+          <span class="spotlight-eyebrow">⚡ FLAGSHIP BREAKTHROUGH • BUILT-IN OFFLINE AI</span>
+          <h2 class="spotlight-title">
+            THE GAME CHANGER: Turn Any MP3 Into a <span class="rgb-text">6-Channel Live Mixer</span> (100% Offline)
+          </h2>
+          <p class="spotlight-desc">
+            Tired of choosing between tinny MIDI files or rigid MP3s where you can't mute the guitar or singer? SkyBasco's built-in offline AI splits any standard <code>.mp3</code> or <code>.wav</code> into <strong>6 individual mixer channels</strong> (<code>Vocals</code>, <code>Drums</code>, <code>Bass</code>, <code>Guitar</code>, <code>Piano</code>, <code>Other</code>) — cached locally on your device so you can mute instruments live on stage with zero internet and zero monthly subscriptions.
+          </p>
+          <div class="spotlight-pills">
+            <span class="spot-pill">✓ 100% Offline ONNX htdemucs_6s</span>
+            <span class="spot-pill">✓ Cached Locally by File Hash</span>
+            <span class="spot-pill">✓ Linked to Transport Vocal Guide</span>
+            <span class="spot-pill">✓ Export Custom Minus-One Mix (WAV/MP3)</span>
+          </div>
+        </div>
+
+        <div class="stem-mockup">
+          <div class="stem-mockup-head">
+            <span class="mixer-title">6-CHANNEL AI STEM STAGE MIXER • INTERACTIVE PREVIEW</span>
+            <span class="mono-chip">Now Playing: Hotel_Stage_Mix.mp3</span>
+          </div>
+          <div class="stem-strips" id="stemMockupStrips">
+            <!-- Interactive 6-Stem Channel Strips populated & animated by script.js -->
+          </div>
+          <div class="stem-mockup-foot">
+            <span>Tip: Click <strong>M</strong> (Mute) or <strong>S</strong> (Solo) on any MP3 stem above — just like a MIDI mixer!</span>
+            <a href="#about" class="link-rgb">Unlock Unlimited in Studio Pro (RM100) →</a>
           </div>
         </div>
       </div>
@@ -306,32 +339,37 @@
       <div class="download-banner rgb-frame glass-surface">
         <div class="download-copy">
           <span class="section-eyebrow">GET STARTED IN SECONDS</span>
-          <h2>Download SkyBasco v1.1.1</h2>
+          <h2>Download SkyBasco v1.2.0</h2>
           <p>
-            Ready to play out of the box with bundled <code>TimGM6mb.sf2</code> SoundFont, 16-Channel Stage MIDI Mixer,
-            Studio 10-Band DSP, ChordPro Auto-Transpose, and Touch-First Android Tablet Mode.
+            Ready to play out of the box with bundled <code>TimGM6mb.sf2</code> SoundFont, <strong>Offline AI 6-Stem MP3 Channel Splitter</strong>, 16-Channel Stage MIDI Mixer,
+            Studio 10-Band DSP, Stage SFX Pads, and 2-Tier Lifetime Licensing.
           </p>
         </div>
 
         <div class="download-cards">
+          <div class="dl-stack">
+            <a href="https://github.com/sky12388/skybasco/releases/download/v1.0.0/SkyBasco_1.0.0_x64-setup.exe" class="dl-btn rgb-border" download>
+              <span class="dl-os">🪟 Download for Windows 10 / 11 (x64 Installer)</span>
+              <span class="dl-file">SkyBasco_1.0.0_x64-setup.exe • 8.2 MB • Signed • 10 Songs Included</span>
+            </a>
+            <div class="smartscreen-note">
+              <strong>Requires Windows 10 / 11 (64-bit).</strong> If Windows SmartScreen appears on first run: click <strong>"More info"</strong> → <strong>"Run anyway"</strong> to install safely.
+            </div>
+          </div>
+
+          <div class="cli-card glass-btn-card">
+            <div class="cli-card-head">
+              <span class="dl-os">🐧 Download for Linux .deb (Debian / Ubuntu) — v1.2.0</span>
+              <button class="mini-btn copy-cli-btn" data-copy="curl -fsSL https://sky12388.github.io/skybasco/install.sh | bash">Copy</button>
+            </div>
+            <pre class="cli-code"><code>curl -fsSL https://sky12388.github.io/skybasco/install.sh | bash</code></pre>
+            <span class="cli-hint">Downloads &amp; installs <code>SkyBasco_1.2.0_amd64.deb</code> automatically via <code>apt</code>, or <a href="https://github.com/sky12388/skybasco/releases/download/v1.2.0/SkyBasco_1.2.0_amd64.deb" class="link-rgb" download>download v1.2.0 .deb directly</a>.</span>
+          </div>
+
           <a href="https://github.com/sky12388/skybasco/releases/download/v1.1.1/SkyBasco_1.1.1_android_arm64.apk" class="dl-btn rgb-border" download>
             <span class="dl-os">📱 Android Tablet / Phone (Standalone APK)</span>
             <span class="dl-file">SkyBasco_1.1.1_android_arm64.apk • 15 MB • Android 7.0–16 (arm64-v8a)</span>
           </a>
-
-          <a href="https://github.com/sky12388/skybasco/releases/download/v1.0.0/SkyBasco_1.0.0_x64-setup.exe" class="dl-btn rgb-border" download>
-            <span class="dl-os">🪟 Windows 10 / 11 (x64 Installer)</span>
-            <span class="dl-file">SkyBasco_1.0.0_x64-setup.exe • 8.2 MB • 10 Songs Included</span>
-          </a>
-
-          <div class="cli-card glass-btn-card">
-            <div class="cli-card-head">
-              <span class="dl-os">🐧 Linux (Debian / Ubuntu) — Terminal CLI Install</span>
-              <button class="mini-btn copy-cli-btn" data-copy="curl -fsSL https://sky12388.github.io/skybasco/install.sh | bash">Copy</button>
-            </div>
-            <pre class="cli-code"><code>curl -fsSL https://sky12388.github.io/skybasco/install.sh | bash</code></pre>
-            <span class="cli-hint">Downloads &amp; installs <code>SkyBasco_1.1.0_amd64.deb</code> automatically via <code>apt</code>, or <a href="https://github.com/sky12388/skybasco/releases/download/v1.1.0/SkyBasco_1.1.0_amd64.deb" class="link-rgb" download>download .deb directly</a>.</span>
-          </div>
 
           <div class="cli-card glass-btn-card">
             <div class="cli-card-head">
@@ -371,7 +409,7 @@
             <li>✓ 16-Channel Stage MIDI Mixer, 10-Band Studio DSP &amp; Stage SFX</li>
             <li>✓ Multi-Singer Profiles, ChordPro Auto-Transpose &amp; Foot Pedal</li>
             <li>✓ Local Wi-Fi Stage Band Mirror &amp; Visual Metronome</li>
-            <li>• Includes <strong>10-song MP3 / 6-Stem AI trial quota</strong></li>
+            <li>• Includes <strong>5-Song MP3 &amp; AI Stem Splitter Trial Quota</strong></li>
             <li>• Seamless in-place upgrade to Studio Pro anytime (<strong>MYR 50 Top-Up</strong>)</li>
           </ul>
           <a
@@ -385,7 +423,7 @@
 
         <article class="pricing-card pricing-card-pro glass-surface rgb-frame">
           <div class="pricing-head">
-            <span class="tier-pill tier-pill-pro">TIER 2 • STUDIO PRO FULL UNLOCK</span>
+            <span class="tier-pill tier-pill-pro">TIER 2 • STUDIO PRO FULL UNLOCK • MOST POPULAR</span>
             <div class="price-row">
               <span class="price-val rgb-text">MYR 100</span>
               <span class="price-note">one-off lifetime (RM50 top-up for Standard)</span>

@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# SkyBasco v1.1.0 — Official CLI Installer (Linux & macOS)
+# SkyBasco v1.2.0 — Official CLI Installer (Linux & macOS)
 # Developed by Sky Walker Consortium (https://smartassist.asia)
 
-VERSION="1.1.0"
+VERSION="1.2.0"
 REPO="sky12388/skybasco"
 DEB_URL="https://github.com/${REPO}/releases/download/v${VERSION}/SkyBasco_${VERSION}_amd64.deb"
 
