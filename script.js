@@ -262,6 +262,109 @@ document.querySelectorAll(".copy-cli-btn").forEach((btn) => {
   });
 });
 
+// Safe Unlock Email Request Modal (works on all OSes even without a desktop mail client)
+(function initUnlockRequestModal() {
+  const modal = document.getElementById("unlockRequestModal");
+  if (!modal) return;
+
+  const closeBtn = document.getElementById("closeUnlockModal");
+  const badgeEl = document.getElementById("unlockModalBadge");
+  const titleEl = document.getElementById("unlockModalTitle");
+  const hwidInput = document.getElementById("modalHwidInput");
+  const waInput = document.getElementById("modalWaInput");
+  const previewEl = document.getElementById("unlockModalPreview");
+  const copyBtn = document.getElementById("modalCopyBtn");
+  const gmailBtn = document.getElementById("modalGmailBtn");
+  const mailtoBtn = document.getElementById("modalMailtoBtn");
+
+  const SUPPORT_EMAIL = "skywalker.co@protonmail.me";
+  const PLANS = {
+    midi_pro: {
+      badge: "TIER 1 • MIDI PRO (MYR 50.00)",
+      title: "Request MIDI Pro Key (MYR 50.00)",
+      subject: "Request Unlock Code - RM50 MIDI Pro",
+      amount: "MYR 50.00",
+      tierText: "MIDI Pro (MYR 50.00 — SWK1-STD-...)",
+    },
+    mp3_pro: {
+      badge: "TIER 2 • MP3 PRO (MYR 100.00)",
+      title: "Request MP3 Pro Key (MYR 100.00)",
+      subject: "Request Unlock Code - RM100 MP3 Pro",
+      amount: "MYR 100.00",
+      tierText: "MP3 Pro Full Unlock (MYR 100.00 — SWK1-PRO-...)",
+    },
+    upgrade_topup: {
+      badge: "EXISTING MIDI PRO HOLDERS • MYR 50.00 TOP-UP",
+      title: "Upgrade to MP3 Pro (MYR 50.00 Top-Up)",
+      subject: "Upgrade to MP3 Pro",
+      amount: "MYR 50.00 Top-Up",
+      tierText: "Upgrade from MIDI Pro (SWK1-STD) to MP3 Pro (SWK1-PRO)",
+    },
+  };
+
+  let activePlanKey = "midi_pro";
+
+  function updateModalContent() {
+    const p = PLANS[activePlanKey] || PLANS.midi_pro;
+    const hwid = (hwidInput.value || "").trim().toUpperCase() || "[e.g. SWK-BEBE-4E61]";
+    const wa = (waInput.value || "").trim() || "[Enter your WhatsApp number]";
+    const body =
+      `Hello Sky Walker Consortium,\n\n` +
+      `I have completed the ${p.amount} Bank Islam transfer (14247010065307 — Sky Walker Consortium) for SkyBasco — ${p.tierText}.\n\n` +
+      `- Hardware ID (HWID): ${hwid}\n` +
+      `- WhatsApp Number: ${wa}\n` +
+      `- Payment Slip: [Attach Bank Islam receipt]\n\n` +
+      `Please send my Unlock Code. Thank you!`;
+
+    const fullText = `To: ${SUPPORT_EMAIL}\nSubject: ${p.subject}\n\n${body}`;
+    badgeEl.textContent = p.badge;
+    titleEl.textContent = p.title;
+    previewEl.textContent = fullText;
+    copyBtn.dataset.copyText = fullText;
+
+    gmailBtn.href =
+      `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(SUPPORT_EMAIL)}` +
+      `&su=${encodeURIComponent(p.subject)}&body=${encodeURIComponent(body)}`;
+    mailtoBtn.href =
+      `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(p.subject)}&body=${encodeURIComponent(body)}`;
+  }
+
+  document.querySelectorAll(".open-unlock-modal").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activePlanKey = btn.getAttribute("data-plan") || "midi_pro";
+      updateModalContent();
+      modal.hidden = false;
+    });
+  });
+
+  hwidInput.addEventListener("input", updateModalContent);
+  waInput.addEventListener("input", updateModalContent);
+
+  copyBtn.addEventListener("click", () => {
+    const text = copyBtn.dataset.copyText || previewEl.textContent || "";
+    const done = () => {
+      const prev = copyBtn.textContent;
+      copyBtn.textContent = "✓ Copied Email Details!";
+      setTimeout(() => {
+        copyBtn.textContent = prev;
+      }, 2000);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => {});
+    }
+  });
+
+  closeBtn.addEventListener("click", () => {
+    modal.hidden = true;
+  });
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) modal.hidden = true;
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !modal.hidden) modal.hidden = true;
+  });
+})();
+
 // Live Footer Stats: Real-Time GitHub Releases Downloads + Session-Guarded Visitor Counter
 (function initFooterStats() {
   const visitorsEl = document.getElementById("statVisitors");

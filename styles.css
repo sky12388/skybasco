@@ -1581,6 +1581,108 @@ a {
   font-size: 0.9rem;
 }
 
+/* Safe Unlock Email Request Modal */
+.unlock-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(5, 8, 18, 0.8);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.unlock-modal-backdrop[hidden] {
+  display: none;
+}
+
+.unlock-modal-card {
+  width: 100%;
+  max-width: 600px;
+  border-radius: 22px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+.unlock-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.unlock-modal-head h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.unlock-modal-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.modal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.modal-field input {
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(5, 8, 18, 0.75);
+  color: var(--text);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.84rem;
+  padding: 9px 11px;
+  outline: none;
+}
+
+.modal-field input:focus {
+  border-color: var(--accent-1);
+}
+
+.unlock-modal-bank {
+  font-size: 0.8rem;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  color: #fde68a;
+}
+
+.unlock-modal-preview {
+  white-space: pre-wrap;
+  line-height: 1.5;
+  font-size: 0.78rem;
+  max-height: 210px;
+  overflow-y: auto;
+}
+
+.unlock-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+@media (max-width: 640px) {
+  .unlock-modal-inputs {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Footer Live Stats Bar */
 .footer-stats-bar {
   display: flex;
