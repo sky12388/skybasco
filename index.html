@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cyber" data-mode="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyWalkerBasco — Stage-Grade Karaoke & MIDI Player | Sky Walker Consortium</title>
+  <meta name="description" content="SkyWalkerBasco is the modern cross-platform successor to VanBasco's Karaoke Player. Built in Rust + Tauri v2 with 16-Channel Stage MIDI Mixer, Studio 10-Band DSP, smooth teleprompter lyrics, Multi-Singer Profiles, and Skywalker RGB Glassmorphism." />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Animated RGB Ambient Background -->
+  <div class="rgb-ambient" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar glass-surface">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <img src="assets/icon.png" alt="SkyWalkerBasco Logo" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name">SkyWalkerBasco</span>
+          <span class="brand-sub">by Sky Walker Consortium</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#stage-demo">Live Stage</a>
+        <a href="#platforms">Platforms</a>
+        <a href="#download">Download</a>
+        <a href="#about">About</a>
+      </nav>
+
+      <div class="nav-controls">
+        <div class="theme-pills" role="group" aria-label="RGB Theme">
+          <button class="theme-dot active" data-set-theme="cyber" title="Skywalker Cyber" style="--dot:#38bdf8"></button>
+          <button class="theme-dot" data-set-theme="magenta" title="Neon Magenta" style="--dot:#e879f9"></button>
+          <button class="theme-dot" data-set-theme="gold" title="Stage Gold" style="--dot:#facc15"></button>
+          <button class="theme-dot" data-set-theme="emerald" title="Emerald Pulse" style="--dot:#34d399"></button>
+        </div>
+        <button id="modeToggle" class="btn-icon" title="Toggle Dark / Light Stage Mode" aria-label="Toggle Dark or Light Mode">
+          <span class="mode-icon">☀</span>
+        </button>
+        <a href="#download" class="btn-rgb btn-sm">Download v1.0</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main id="top">
+    <section class="hero container">
+      <div class="hero-copy">
+        <div class="pill-badge rgb-border">
+          <span class="pulse-dot"></span>
+          <span>v1.0.0 Release • Windows 10/11 • Linux • macOS</span>
+        </div>
+
+        <h1 class="hero-title">
+          The Modern <span class="rgb-text">Stage-Grade</span><br />
+          Successor to VanBasco's Karaoke
+        </h1>
+
+        <p class="hero-desc">
+          Engineered from the ground up in <strong>Rust + Tauri v2</strong> for live performers, karaoke hosts, and musicians.
+          Zero-latency SoundFont synthesis, silky bottom-to-top teleprompter lyrics, a 16-Channel Stage MIDI Mixer,
+          10-Band Studio DSP, and Skywalker RGB Glassmorphism.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#download" class="btn-rgb btn-lg">
+            <span>Download Free 30-Day Trial</span>
+            <span class="arrow">→</span>
+          </a>
+          <a href="#stage-demo" class="btn-glass btn-lg">
+            <span>Try Live RGB Preview</span>
+          </a>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric">
+            <span class="metric-val">16-Ch</span>
+            <span class="metric-lbl">Live MIDI Mixer</span>
+          </div>
+          <div class="metric">
+            <span class="metric-val">10-Band</span>
+            <span class="metric-lbl">Studio DSP + AGC</span>
+          </div>
+          <div class="metric">
+            <span class="metric-val">60 FPS</span>
+            <span class="metric-lbl">Teleprompter Sync</span>
+          </div>
+          <div class="metric">
+            <span class="metric-val">100%</span>
+            <span class="metric-lbl">Offline & Bundled</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Live Stage & RGB Mixer Preview -->
+      <div id="stage-demo" class="hero-stage rgb-frame glass-surface">
+        <div class="stage-topbar">
+          <div class="window-dots">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
+          <div class="stage-title-bar">
+            <span class="stage-badge">LIVE STAGE PREVIEW</span>
+            <span class="stage-song" id="demoSongTitle">SkyWalker Anthem — Karaoke (.kar)</span>
+          </div>
+          <div class="stage-topbar-actions">
+            <button id="demoPlayBtn" class="mini-btn active">⏸ Playing</button>
+            <span class="mono-chip" id="demoKeyChip">KEY +0</span>
+            <span class="mono-chip" id="demoTempoChip">100%</span>
+          </div>
+        </div>
+
+        <!-- Teleprompter Lyrics Viewport -->
+        <div class="teleprompter-box">
+          <div class="lead-dots" id="leadDots" aria-hidden="true">
+            <span class="beat-dot active"></span>
+            <span class="beat-dot active"></span>
+            <span class="beat-dot"></span>
+            <span class="beat-dot"></span>
+          </div>
+          <div class="teleprompter-track" id="lyricTrack">
+            <!-- Populated and animated smoothly by script.js -->
+          </div>
+          <div class="stage-nextup">
+            <span class="nextup-tag">NEXT UP</span>
+            <span>Bohemian Stage Mix.kar • Key -1 • Vocal Guide Muted</span>
+          </div>
+        </div>
+
+        <!-- Live 16-Channel RGB MIDI Mixer Preview -->
+        <div class="mixer-preview">
+          <div class="mixer-header">
+            <span class="mixer-title">16-CHANNEL STAGE MIDI MIXER</span>
+            <div class="mixer-controls-inline">
+              <button id="demoVocalBtn" class="mini-btn vocal-btn">🎤 Vocal Guide: ON</button>
+              <button id="demoKeyDown" class="mini-btn">Key −</button>
+              <button id="demoKeyUp" class="mini-btn">Key +</button>
+            </div>
+          </div>
+          <div class="mixer-strips" id="mixerStrips">
+            <!-- Populated by script.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature Showcase -->
+    <section id="features" class="section container">
+      <div class="section-head">
+        <span class="section-eyebrow">BUILT FOR REAL STAGES</span>
+        <h2 class="section-title">Everything Karaoke Hosts & Musicians Need</h2>
+        <p class="section-sub">
+          Combining classic Winamp/VanBasco muscle memory with modern Rust audio precision and dual-screen stage polish.
+        </p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card glass-surface">
+          <div class="feature-icon">🎤</div>
+          <h3>Smooth Teleprompter Lyrics</h3>
+          <p>
+            Zero-jump bottom-to-top scrolling with solid-color syllable sweep, 4-dot lead-in beat countdown,
+            live millisecond sync offset, <code>F11</code> Stage Mode, and a clean dual-screen Pop-Out Lyrics Window.
+          </p>
+        </article>
+
+        <article class="feature-card glass-surface">
+          <div class="feature-icon">🎛️</div>
+          <h3>16-Channel Stage MIDI Mixer</h3>
+          <p>
+            Real-time per-channel Volume, Mute, Solo, live VU metering, one-click Vocal Guide (Ch 4) mute,
+            instant Key Transpose (preserving Ch 10 Drums), and real-time Tempo stretch.
+          </p>
+        </article>
+
+        <article class="feature-card glass-surface">
+          <div class="feature-icon">⚡</div>
+          <h3>Studio 10-Band DSP + Auto-Level</h3>
+          <p>
+            Built-in 10-band equalizer (31Hz–16kHz) with Club, Dangdut Bass, Pop Vocal & Rock presets,
+            HyperBass, Ambience, Soft Limiter, and automatic RMS Loudness Balancing across every song.
+          </p>
+        </article>
+
+        <article class="feature-card glass-surface">
+          <div class="feature-icon">👥</div>
+          <h3>Multi-Singer & Gig Profiles</h3>
+          <p>
+            Passwordless Guest mode or PIN-protected Singer Profiles that automatically remember each singer's
+            preferred Key, Tempo, Vocal Guide state, Liked songs (♥), and Gig Setlists with linked EQ presets.
+          </p>
+        </article>
+
+        <article class="feature-card glass-surface">
+          <div class="feature-icon">🪟</div>
+          <h3>Magnetic Floating Panels</h3>
+          <p>
+            Winamp-style draggable, resizable, 15px magnetically-snapping panels with Windowshade roll-up,
+            Dock Lock, Global UI Scale (100%–145%), Dark & Light Stage Modes, and GPU Lite Mode.
+          </p>
+        </article>
+
+        <article class="feature-card glass-surface">
+          <div class="feature-icon">💾</div>
+          <h3>Smart Local Library + USB Import</h3>
+          <p>
+            Lightning-fast SQLite indexer for <code>.mid</code>, <code>.kar</code>, <code>.rmi</code>, MP3, WAV &amp; MP4 files
+            with Bulk USB Folder Import, smart filename cleanup, and instant search across thousands of songs.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Platforms & Specs -->
+    <section id="platforms" class="section container">
+      <div class="section-head">
+        <span class="section-eyebrow">CROSS-PLATFORM ARCHITECTURE</span>
+        <h2 class="section-title">One Rust Engine. Every Desktop OS.</h2>
+        <p class="section-sub">
+          Zero external runtime headaches — bundled General MIDI SoundFont (<code>TimGM6mb.sf2</code>), SQLite database, and native OS audio out of the box.
+        </p>
+      </div>
+
+      <div class="platform-grid">
+        <div class="platform-card glass-surface rgb-border-subtle">
+          <div class="plat-head">
+            <span class="plat-icon">🪟</span>
+            <div>
+              <h3>Windows 10 / 11</h3>
+              <span class="plat-tag ready">Installer Ready</span>
+            </div>
+          </div>
+          <ul class="plat-list">
+            <li>NSIS Setup Installer (<code>SkyWalkerBasco_1.0.0_x64-setup.exe</code>)</li>
+            <li>Native WASAPI low-latency audio & Windows MIDI Out</li>
+            <li>Bundled <code>TimGM6mb.sf2</code> General MIDI SoundFont (zero setup)</li>
+            <li>Automatic <code>.mid</code> / <code>.kar</code> / <code>.rmi</code> file associations</li>
+          </ul>
+        </div>
+
+        <div class="platform-card glass-surface rgb-border-subtle">
+          <div class="plat-head">
+            <span class="plat-icon">🐧</span>
+            <div>
+              <h3>Linux (Debian / Ubuntu)</h3>
+              <span class="plat-tag ready">Package Ready</span>
+            </div>
+          </div>
+          <ul class="plat-list">
+            <li>Native Debian Package (<code>skywalkerbasco_1.0.0_amd64.deb</code>)</li>
+            <li>ALSA / PipeWire low-latency audio & external MIDI Out</li>
+            <li>Full offline WAV & LAME MP3 Studio Export</li>
+            <li>Tested on Debian 13 (Trixie) & Ubuntu 24.04+</li>
+          </ul>
+        </div>
+
+        <div class="platform-card glass-surface rgb-border-subtle">
+          <div class="plat-head">
+            <span class="plat-icon">🍎</span>
+            <div>
+              <h3>macOS (Apple Silicon & Intel)</h3>
+              <span class="plat-tag universal">Universal Codebase</span>
+            </div>
+          </div>
+          <ul class="plat-list">
+            <li>CoreAudio & CoreMIDI native Rust backend</li>
+            <li>Supports M1/M2/M3/M4 (<code>aarch64</code>) & Intel Macs</li>
+            <li>Native WKWebView glassmorphic UI & dual-display support</li>
+            <li>Build directly via <code>npm run tauri build</code> on macOS</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Section -->
+    <section id="download" class="section container">
+      <div class="download-banner rgb-frame glass-surface">
+        <div class="download-copy">
+          <span class="section-eyebrow">GET STARTED IN SECONDS</span>
+          <h2>Download SkyWalkerBasco v1.0.0</h2>
+          <p>
+            Includes a full-featured <strong>30-day offline trial</strong> with bundled SoundFont & DSP engine.
+            Unlock permanent stage licensing offline with Ed25519 cryptographic keys.
+          </p>
+        </div>
+
+        <div class="download-cards">
+          <a href="https://github.com/sky12388/skywalkerbasco/releases/download/v1.0.0/SkyWalkerBasco_1.0.0_x64-setup.exe" class="dl-btn rgb-border" download>
+            <span class="dl-os">Windows 10 / 11 (x64)</span>
+            <span class="dl-file">SkyWalkerBasco_1.0.0_x64-setup.exe • 8.8 MB</span>
+          </a>
+
+          <a href="https://github.com/sky12388/skywalkerbasco/releases/download/v1.0.0/SkyWalkerBasco_1.0.0_amd64.deb" class="dl-btn glass-btn-card" download>
+            <span class="dl-os">Linux Debian / Ubuntu (.deb)</span>
+            <span class="dl-file">SkyWalkerBasco_1.0.0_amd64.deb • 10.9 MB</span>
+          </a>
+
+          <a href="#platforms" class="dl-btn glass-btn-card">
+            <span class="dl-os">macOS (Apple Silicon & Intel)</span>
+            <span class="dl-file">CoreAudio / CoreMIDI Universal Source</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Credits -->
+    <section id="about" class="section container">
+      <div class="about-card glass-surface">
+        <div class="about-brand">
+          <img src="assets/icon.png" alt="SkyWalkerBasco" class="about-logo" />
+          <div>
+            <h3>SkyWalkerBasco</h3>
+            <p class="muted">Stage-Grade Karaoke & MIDI Workstation</p>
+          </div>
+        </div>
+        <div class="about-credits">
+          <div class="credit-item">
+            <span class="credit-label">Developed By</span>
+            <a href="https://smartassist.asia" target="_blank" rel="noopener noreferrer" class="credit-val link-rgb">
+              Sky Walker Consortium (smartassist.asia) ↗
+            </a>
+          </div>
+          <div class="credit-item">
+            <span class="credit-label">Architect & Lead Developer</span>
+            <span class="credit-val">Eddie Alexander — <em>Software Architect & Developer</em></span>
+          </div>
+          <div class="credit-item">
+            <span class="credit-label">Core Stack</span>
+            <span class="credit-val">Rust • Tauri v2 • RustySynth • CPAL • SQLite • React + TypeScript</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>© 2026 <strong>Sky Walker Consortium</strong> (<a href="https://smartassist.asia" target="_blank" rel="noopener noreferrer">smartassist.asia</a>). Crafted by Eddie Alexander.</p>
+    <p class="footer-note">SkyWalkerBasco is an independent next-generation karaoke & MIDI workstation.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
