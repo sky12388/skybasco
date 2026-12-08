@@ -43,6 +43,7 @@
         <a href="#platforms">Platforms</a>
         <a href="#download">Download</a>
         <a href="#about">About</a>
+        <a href="#operation-guide">Operation Guide</a>
       </nav>
 
       <div class="nav-controls">
@@ -386,6 +387,127 @@
             <span class="cli-hint">Guided CoreAudio / CoreMIDI terminal setup for Apple Silicon (M1–M4) &amp; Intel Macs.</span>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Step-by-Step Operation Guide -->
+    <section id="operation-guide" class="section container">
+      <div class="section-head">
+        <span class="section-eyebrow">COMPLETE STAGE WORKFLOW</span>
+        <h2 class="section-title">SkyBasco Operation Guide</h2>
+        <p class="section-sub">
+          Everything you need to go from installation to running a full 16-Channel MIDI &amp; 6-Stem AI MP3 live stage show in minutes.
+        </p>
+      </div>
+
+      <div class="guide-grid">
+        <!-- Step 1 -->
+        <article class="guide-card glass-surface rgb-border-subtle">
+          <div class="guide-card-head">
+            <span class="guide-step-badge">STEP 01</span>
+            <h3>Installation &amp; First Launch</h3>
+          </div>
+          <ul class="guide-list">
+            <li>
+              <strong>Windows 10 / 11 (64-bit):</strong> Download and run <code>SkyBasco_1.0.0_x64-setup.exe</code>. If Windows SmartScreen appears on first launch, click <strong>"More info"</strong> → <strong>"Run anyway"</strong> to install safely.
+            </li>
+            <li>
+              <strong>Linux (Debian / Ubuntu):</strong> Download <code>SkyBasco_1.2.0_amd64.deb</code> and install via terminal:
+              <pre class="cli-code guide-code"><code>sudo dpkg -i SkyBasco_1.2.0_amd64.deb</code></pre>
+              Or run our 1-line installer: <code>curl -fsSL https://skybasco.smartassist.asia/install.sh | bash</code>.
+            </li>
+            <li>
+              <strong>Zero-Setup Ready:</strong> SkyBasco launches with <code>TimGM6mb.sf2</code> General MIDI SoundFont and 10 sample karaoke tracks pre-indexed automatically.
+            </li>
+          </ul>
+        </article>
+
+        <!-- Step 2 -->
+        <article class="guide-card glass-surface rgb-border-subtle">
+          <div class="guide-card-head">
+            <span class="guide-step-badge">STEP 02</span>
+            <h3>Loading Songs &amp; Managing Setlists</h3>
+          </div>
+          <ul class="guide-list">
+            <li>
+              <strong>All Stage Formats Supported:</strong> Drag &amp; drop or import folders containing <code>.mid</code>, <code>.kar</code>, <code>.rmi</code>, <code>.mp3</code>, <code>.wav</code>, <code>.flac</code>, <code>.m4a</code>, and <code>.mp4</code> files directly into the Media Browser.
+            </li>
+            <li>
+              <strong>Singer Profiles (Key &amp; Tempo Memory):</strong> Click the <strong>Profile</strong> button to create singer profiles (Guest or PIN-protected). SkyBasco automatically remembers each singer's preferred <strong>Key Transpose</strong>, <strong>Tempo</strong>, and <strong>Vocal Guide</strong> state per song.
+            </li>
+            <li>
+              <strong>Live Gig Queuing:</strong> Double-click to play immediately or click <strong>+ Queue</strong> to line up your next songs, with automatic <em>Next Up</em> banner previews on stage.
+            </li>
+          </ul>
+        </article>
+
+        <!-- Step 3 -->
+        <article class="guide-card glass-surface rgb-border-subtle">
+          <div class="guide-card-head">
+            <span class="guide-step-badge">STEP 03</span>
+            <h3>16-Channel MIDI Mixer &amp; SoundFonts (<code>.sf2</code>)</h3>
+          </div>
+          <ul class="guide-list">
+            <li>
+              <strong>Live Channel Control:</strong> Use the <strong>16-Channel Stage MIDI Mixer</strong> to adjust volume or click <strong>M</strong> (Mute) / <strong>S</strong> (Solo) on any instrument — such as <code>CH4 VOC</code> (Vocal Guide Melody), Guitar, Bass, or <code>CH10 DR</code> (Drums).
+            </li>
+            <li>
+              <strong>Custom SoundFonts (<code>.sf2</code>):</strong> Click the <strong>Audio / SF2</strong> icon on the Transport Bar to load studio-grade SoundFonts (e.g., Roland SC-55, Yamaha XG, GeneralUser GS) anytime.
+            </li>
+            <li>
+              <strong>10-Band Graphic EQ &amp; Stage SFX:</strong> Dial in live room acoustics with the <strong>SkyWalker DSP FX Enhancer</strong> (including 2 saveable custom EQ presets <code>My EQ 1</code> &amp; <code>My EQ 2</code>) and trigger <strong>Applause</strong>, <strong>Drum Roll</strong>, <strong>Airhorn</strong>, or <strong>MC Ducking</strong> from the Stage SFX Pad.
+            </li>
+          </ul>
+        </article>
+
+        <!-- Step 4 (Flagship Highlight) -->
+        <article class="guide-card guide-card-flagship glass-surface rgb-frame">
+          <div class="guide-card-head">
+            <span class="guide-step-badge guide-step-flagship">STEP 04 • FLAGSHIP FEATURE</span>
+            <h3>Offline AI 6-Stem MP3 Channel Splitter</h3>
+          </div>
+          <ul class="guide-list">
+            <li>
+              <strong>One-Click 6-Stem Split:</strong> Load any regular <code>.mp3</code> or <code>.wav</code> backing track and click <strong>"Split MP3 Channels (6-Stem AI)"</strong> on the Transport Bar (one-time on-demand <code>htdemucs_6s.onnx</code> model setup into <code>app_data_dir/models/</code>).
+            </li>
+            <li>
+              <strong>Live 6-Channel Stage Mixer (~15–30s First Split):</strong> Once separated, the Stage Mixer dynamically transforms into 6 synchronized channels — <strong>CH1 VOCALS</strong>, <strong>CH2 DRUMS</strong>, <strong>CH3 BASS</strong>, <strong>CH4 GUITAR</strong>, <strong>CH5 PIANO</strong>, and <strong>CH6 OTHER</strong> — with live VU meters, <strong>M</strong>/<strong>S</strong> buttons, and real-time <strong>Vocal Guide</strong> sync on <code>CH1 VOCALS</code>.
+            </li>
+            <li>
+              <strong>Instant Cached Replay &amp; Custom Mix Export:</strong> Separated stems are cached locally by file hash so future plays load instantaneously. Click <strong>Export Mix WAV</strong> or <strong>Export Mix MP3</strong> to render your custom Minus-One track (e.g., minus Vocals + minus Guitar) completely offline.
+            </li>
+          </ul>
+        </article>
+
+        <!-- Step 5 -->
+        <article class="guide-card guide-card-wide glass-surface rgb-border-subtle">
+          <div class="guide-card-head">
+            <span class="guide-step-badge">STEP 05</span>
+            <h3>Activating Lifetime License (Midi Pro RM50 / MP3 Pro RM100 / Top-Up RM50)</h3>
+          </div>
+          <div class="guide-step5-grid">
+            <ol class="guide-list">
+              <li>
+                <strong>Copy Your HWID:</strong> Open SkyBasco → <strong>Settings → About</strong> and click <strong>Copy</strong> next to your Hardware ID (e.g., <code>SWK-BEBE-4E61</code>).
+              </li>
+              <li>
+                <strong>Bank Transfer:</strong> Transfer <strong>MYR 50.00</strong> (Midi Pro), <strong>MYR 100.00</strong> (MP3 Pro), or <strong>MYR 50.00 Top-Up</strong> (existing Midi Pro → MP3 Pro upgrade) to <strong>Bank Islam <code>14247010065307</code> — Sky Walker Consortium</strong>.
+              </li>
+              <li>
+                <strong>Email Your Receipt:</strong> Send your HWID, WhatsApp number, and payment slip to <a href="mailto:skywalker.co@protonmail.me?subject=Request%20Unlock%20Code" class="link-rgb"><code>skywalker.co@protonmail.me</code></a>.
+              </li>
+              <li>
+                <strong>Activate Offline Forever:</strong> Paste your signed <code>SWK1-STD-...</code> or <code>SWK1-PRO-...</code> key into <strong>Settings → About → Enter License Key</strong> and click <strong>Activate</strong>. Works 100% offline with zero monthly fees.
+              </li>
+            </ol>
+            <div class="guide-tip">
+              <strong>Pro Tip for Live Stages:</strong> Upgrading from <code>SWK1-STD-...</code> (Midi Pro) to <code>SWK1-PRO-...</code> (MP3 Pro) happens seamlessly in-place — all your saved Singer Profiles, Gig Setlists, and cached 6-Stem AI songs remain 100% intact.
+              <div style="margin-top:12px;">
+                <a href="#about" class="btn-rgb btn-sm">View Pricing &amp; Bank Details →</a>
+              </div>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 

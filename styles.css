@@ -1159,6 +1159,97 @@ a {
   padding: 8px 12px;
 }
 
+/* Operation Guide Section */
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.guide-card {
+  border-radius: 20px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.guide-card-wide {
+  grid-column: span 2;
+}
+
+.guide-card-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.guide-card-head h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.guide-step-badge {
+  align-self: flex-start;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent-1) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-1) 42%, transparent);
+  color: var(--accent-1);
+}
+
+.guide-step-flagship {
+  background: color-mix(in srgb, var(--accent-3) 20%, transparent);
+  border-color: color-mix(in srgb, var(--accent-3) 50%, transparent);
+  color: var(--accent-3);
+}
+
+.guide-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.9rem;
+  line-height: 1.58;
+  color: var(--text-muted);
+}
+
+.guide-list strong {
+  color: var(--text);
+}
+
+.guide-code {
+  margin-top: 6px;
+  margin-bottom: 4px;
+}
+
+.guide-step5-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.guide-tip {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 18px;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.guide-tip strong {
+  color: var(--accent-1);
+}
+
 /* 2-Tier Pricing Grid */
 .pricing-grid {
   display: grid;
@@ -1565,11 +1656,14 @@ a {
   .feature-grid,
   .platform-grid,
   .download-banner,
+  .guide-grid,
+  .guide-step5-grid,
   .pricing-grid,
   .bank-grid,
   .unlock-steps-grid {
     grid-template-columns: 1fr;
   }
+  .guide-card-wide,
   .bank-email-row {
     grid-column: span 1;
   }
