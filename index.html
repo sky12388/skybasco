@@ -299,19 +299,27 @@
 
         <div class="download-cards">
           <a href="https://github.com/sky12388/skywalkerbasco/releases/download/v1.0.0/SkyWalkerBasco_1.0.0_x64-setup.exe" class="dl-btn rgb-border" download>
-            <span class="dl-os">Windows 10 / 11 (x64)</span>
+            <span class="dl-os">🪟 Windows 10 / 11 (x64 Installer)</span>
             <span class="dl-file">SkyWalkerBasco_1.0.0_x64-setup.exe • 8.8 MB</span>
           </a>
 
-          <a href="https://github.com/sky12388/skywalkerbasco/releases/download/v1.0.0/SkyWalkerBasco_1.0.0_amd64.deb" class="dl-btn glass-btn-card" download>
-            <span class="dl-os">Linux Debian / Ubuntu (.deb)</span>
-            <span class="dl-file">SkyWalkerBasco_1.0.0_amd64.deb • 10.9 MB</span>
-          </a>
+          <div class="cli-card glass-btn-card">
+            <div class="cli-card-head">
+              <span class="dl-os">🐧 Linux (Debian / Ubuntu) — Terminal CLI Install</span>
+              <button class="mini-btn copy-cli-btn" data-copy="curl -fsSL https://sky12388.github.io/skywalkerbasco/install.sh | bash">Copy</button>
+            </div>
+            <pre class="cli-code"><code>curl -fsSL https://sky12388.github.io/skywalkerbasco/install.sh | bash</code></pre>
+            <span class="cli-hint">Downloads &amp; installs <code>SkyWalkerBasco_1.0.0_amd64.deb</code> automatically via <code>apt</code>, or <a href="https://github.com/sky12388/skywalkerbasco/releases/download/v1.0.0/SkyWalkerBasco_1.0.0_amd64.deb" class="link-rgb" download>download .deb directly</a>.</span>
+          </div>
 
-          <a href="#platforms" class="dl-btn glass-btn-card">
-            <span class="dl-os">macOS (Apple Silicon & Intel)</span>
-            <span class="dl-file">CoreAudio / CoreMIDI Universal Source</span>
-          </a>
+          <div class="cli-card glass-btn-card">
+            <div class="cli-card-head">
+              <span class="dl-os">🍎 macOS (Apple Silicon &amp; Intel) — Terminal CLI</span>
+              <button class="mini-btn copy-cli-btn" data-copy="curl -fsSL https://sky12388.github.io/skywalkerbasco/install.sh | bash">Copy</button>
+            </div>
+            <pre class="cli-code"><code>curl -fsSL https://sky12388.github.io/skywalkerbasco/install.sh | bash</code></pre>
+            <span class="cli-hint">Guided CoreAudio / CoreMIDI terminal setup for Apple Silicon (M1–M4) &amp; Intel Macs.</span>
+          </div>
         </div>
       </div>
     </section>

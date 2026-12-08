@@ -172,3 +172,23 @@ setInterval(() => {
     }
   });
 }, 75);
+
+// Copy CLI Install Command Buttons
+document.querySelectorAll(".copy-cli-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const cmd = btn.getAttribute("data-copy");
+    if (!cmd) return;
+    const done = () => {
+      const prev = btn.textContent;
+      btn.textContent = "✓ Copied";
+      btn.classList.add("active");
+      setTimeout(() => {
+        btn.textContent = prev;
+        btn.classList.remove("active");
+      }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(cmd).then(done).catch(() => {});
+    }
+  });
+});
