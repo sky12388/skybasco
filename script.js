@@ -578,7 +578,7 @@ document.querySelectorAll(".copy-cli-btn").forEach((btn) => {
 
     link.addEventListener("mouseenter", () => {
       const rect = link.getBoundingClientRect();
-      spawnFloatingNote(rect.left + rect.width * 0.5, rect.top + 4);
+      spawnFloatingNote(Math.round(rect.left + rect.width / 2 - 6), Math.round(rect.top - 2));
     });
   });
 
