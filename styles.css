@@ -2125,13 +2125,76 @@ a {
   color: #fff;
 }
 
-.pricing-card-ult-wide {
-  margin-top: 22px;
-  display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: 24px;
+.pricing-divider {
+  display: flex;
   align-items: center;
-  padding: 26px;
+  justify-content: center;
+  gap: 14px;
+  margin: 28px 0 18px;
+}
+
+.pricing-divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(250, 204, 21, 0.35), transparent);
+}
+
+.pricing-divider-label {
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #fde68a;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: normal;
+}
+
+.pricing-card-ult-wide {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 22px;
+}
+
+@media (min-width: 900px) {
+  .pricing-card-ult-wide {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 28px;
+    align-items: stretch;
+    padding: 28px;
+  }
+}
+
+.ult-wide-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.ult-features-box {
+  background: rgba(5, 8, 22, 0.55);
+  border: 1px solid rgba(250, 204, 21, 0.25);
+  border-radius: 16px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.ult-features-head {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  color: #facc15;
+  text-transform: uppercase;
+}
+
+.ult-sub-passes-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
 }
 
 .ult-wide-title {
@@ -2152,7 +2215,7 @@ a {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 14px;
+  margin-top: 4px;
 }
 
 .ult-allowance-pill {
@@ -2160,7 +2223,7 @@ a {
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.14);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   color: #e2e8f0;
 }
 
@@ -2168,13 +2231,6 @@ a {
   background: rgba(250, 204, 21, 0.14);
   border-color: rgba(250, 204, 21, 0.5);
   color: #fef08a;
-}
-
-@media (max-width: 960px) {
-  .pricing-card-ult-wide {
-    grid-template-columns: 1fr;
-    padding: 20px;
-  }
 }
 
 @media (max-width: 1180px) {
