@@ -726,6 +726,245 @@
         </div>
       </article>
 
+      <!-- Interactive Full 4-Tier & Free Trial Side-by-Side Comparison Matrix -->
+      <div class="compare-matrix-wrap">
+        <div class="compare-toggle-row">
+          <button
+            type="button"
+            id="compareMatrixToggle"
+            class="compare-toggle-btn glass-surface"
+            aria-expanded="true"
+            aria-controls="compareMatrixPanel"
+          >
+            <span>Compare All 4 Tiers &amp; Free Trial Side-by-Side</span>
+            <span class="compare-chevron" aria-hidden="true">▾</span>
+          </button>
+        </div>
+
+        <div id="compareMatrixPanel" class="compare-matrix-panel glass-surface rgb-border-subtle">
+          <div class="compare-scroll-hint">← Swipe horizontally to compare all 5 columns →</div>
+          <div class="compare-table-scroll">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th class="col-sticky">Feature / Capability</th>
+                  <th>
+                    <div class="th-tier">Free Trial</div>
+                    <div class="th-sub">30 Days</div>
+                  </th>
+                  <th>
+                    <div class="th-tier">MIDI Pro</div>
+                    <div class="th-sub">RM 50 • Lifetime</div>
+                  </th>
+                  <th>
+                    <div class="th-tier">MP3 Pro</div>
+                    <div class="th-sub">RM 100 • Lifetime</div>
+                  </th>
+                  <th class="col-popular">
+                    <span class="th-pop-badge">★ MOST POPULAR</span>
+                    <div class="th-tier">MP3 Pro Plus</div>
+                    <div class="th-sub">RM 150 • Lifetime</div>
+                  </th>
+                  <th class="col-ult">
+                    <div class="th-tier" style="color:#facc15;">MP3 Ultimate</div>
+                    <div class="th-sub">RM 49/mo • Pass</div>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Group 1: Commercial & Validity -->
+                <tr class="group-row">
+                  <td colspan="6">1. Commercial &amp; Validity</td>
+                </tr>
+                <tr>
+                  <td class="col-sticky">Price (MYR)</td>
+                  <td><span class="cmp-amber">Free</span></td>
+                  <td><strong>RM 50</strong></td>
+                  <td><strong>RM 100</strong><br><small class="cmp-muted">RM50 top-up</small></td>
+                  <td class="col-popular"><strong class="rgb-text">RM 150</strong><br><small class="cmp-muted">RM50 top-up</small></td>
+                  <td class="col-ult"><strong style="color:#facc15;">RM 49/mo</strong><br><small class="cmp-muted">RM129/3m • RM399/yr</small></td>
+                </tr>
+                <tr>
+                  <td class="col-sticky">License Validity</td>
+                  <td><span class="cmp-amber">30-Day Trial</span></td>
+                  <td><span class="cmp-ok">One-Off Lifetime</span></td>
+                  <td><span class="cmp-ok">One-Off Lifetime</span></td>
+                  <td class="col-popular"><span class="cmp-ok">One-Off Lifetime</span></td>
+                  <td class="col-ult"><span class="cmp-amber">30 / 90 / 365-Day Pass</span></td>
+                </tr>
+                <tr>
+                  <td class="col-sticky">Storage Slot</td>
+                  <td><span class="cmp-muted">Trial</span></td>
+                  <td>Slot 1 Permanent</td>
+                  <td>Slot 1 Permanent</td>
+                  <td class="col-popular">Slot 1 Permanent</td>
+                  <td class="col-ult">Slot 2<br><small class="cmp-muted">Reverts to Slot 1 on expiry</small></td>
+                </tr>
+                <tr>
+                  <td class="col-sticky">Target User</td>
+                  <td>New Evaluators</td>
+                  <td>MIDI/KAR Hosts</td>
+                  <td>Live MP3 Performers</td>
+                  <td class="col-popular"><strong>Singers &amp; Vocalists</strong></td>
+                  <td class="col-ult">Studios &amp; Pro Bands</td>
+                </tr>
+
+                <!-- Group 2: Core Stage & Streaming Engine -->
+                <tr class="group-row">
+                  <td colspan="6">2. Core Stage &amp; Streaming Engine</td>
+                </tr>
+                <tr>
+                  <td class="col-sticky">Unlimited <code>.MID</code> / <code>.KAR</code> / <code>.RMI</code> &amp; SoundFonts</td>
+                  <td><span class="cmp-amber">30d Trial</span></td>
+                  <td><span class="cmp-ok">✓ Included</span></td>
+                  <td><span class="cmp-ok">✓ Included</span></td>
+                  <td class="col-popular"><span class="cmp-ok">✓ Included</span></td>
+                  <td class="col-ult"><span class="cmp-ok">✓ Included</span></td>
+                </tr>
+                <tr>
+                  <td class="col-sticky">16-Ch MIDI Mixer &amp; Piano Roll Visualizer</td>
+                  <td><span class="cmp-ok">✓ Included</span></td>
+                  <td><span class="cmp-ok">✓ Included</span></td>
+                  <td><span class="cmp-ok">✓ Included</span></td>
+                  <td class="col-popular"><span class="cmp-ok">✓ Included</span></td>
+                  <td class="col-ult"><span class="cmp-ok">✓ Included</span></td>
+                </tr>
+                <tr>
+                  <td class="col-sticky">Real-Time Key Transpose (-12 to +12) &amp; BPM</td>
+                  <td><span class="cmp-ok">✓ Included</span></td>
+                  <td><span class="cmp-ok">✓ Included</span></td>
+                  <td><span class="cmp-ok">✓ Included</span></td>
+                  <td class="col-popular"><span class="cmp-ok">✓ Included</span></td>
+                  <td class="col-ult"><span class="cmp-ok">✓ Included</span></td>
+                </tr>
+                <tr>
+                  <td class="col-sticky">10-Band Studio DSP/EQ &amp; Stage SFX Pad</td>
+                  <td><span class="cmp-ok">✓ Included</span></td>
+                  <td><span class="cmp-ok">✓ Included</span></td>
+                  <td><span class="cmp-ok">✓ Included</span></td>
+                  <td class="col-popular"><span class="cmp-ok">✓ Included</span></td>
+                  <td class="col-ult"><span class="cmp-ok">✓ Included</span></td>
+                </tr>
+                <tr>
+                  <td class="col-sticky">Multi-Singer Profiles (PIN Lock)</td>
+                  <td><span class="cmp-ok">✓ Included</span></td>
+                  <td><span class="cmp-ok">✓ Included</span></td>
+                  <td><span class="cmp-ok">✓ Included</span></td>
+                  <td class="col-popular"><span class="cmp-ok">✓ Included</span></td>
+                  <td class="col-ult"><span class="cmp-ok">✓ Included</span></td>
+                </tr>
+                <tr>
+                  <td class="col-sticky">Stage Tablet Edition (Landscape &amp; Mic-Stand)</td>
+                  <td><span class="cmp-ok">✓ Included</span></td>
+                  <td><span class="cmp-ok">✓ Included</span></td>
+                  <td><span class="cmp-ok">✓ Included</span></td>
+                  <td class="col-popular"><span class="cmp-ok">✓ Included</span></td>
+                  <td class="col-ult"><span class="cmp-ok">✓ Included</span></td>
+                </tr>
+                <tr>
+                  <td class="col-sticky">BLE + Wi-Fi Multi-Tablet Sync &amp; 1-Scan QR</td>
+                  <td><span class="cmp-ok">✓ Included</span></td>
+                  <td><span class="cmp-ok">✓ Included</span></td>
+                  <td><span class="cmp-ok">✓ Included</span></td>
+                  <td class="col-popular"><span class="cmp-ok">✓ Included</span></td>
+                  <td class="col-ult"><span class="cmp-ok">✓ Included</span></td>
+                </tr>
+                <tr>
+                  <td class="col-sticky">Bluetooth HID Foot Pedals (AirTurn / PageFlip)</td>
+                  <td><span class="cmp-ok">✓ Included</span></td>
+                  <td><span class="cmp-ok">✓ Included</span></td>
+                  <td><span class="cmp-ok">✓ Included</span></td>
+                  <td class="col-popular"><span class="cmp-ok">✓ Included</span></td>
+                  <td class="col-ult"><span class="cmp-ok">✓ Included</span></td>
+                </tr>
+                <tr>
+                  <td class="col-sticky"><strong>1-Click TikTok Live Mode</strong> (9:16 + Chroma Key)</td>
+                  <td><span class="cmp-ok">✓ Included</span></td>
+                  <td><span class="cmp-ok">✓ Included</span></td>
+                  <td><span class="cmp-ok">✓ Included</span></td>
+                  <td class="col-popular"><span class="cmp-ok">✓ Included</span></td>
+                  <td class="col-ult"><span class="cmp-ok">✓ Included</span></td>
+                </tr>
+
+                <!-- Group 3: Audio & Neural 6-Stem AI -->
+                <tr class="group-row">
+                  <td colspan="6">3. Audio &amp; Neural 6-Stem AI</td>
+                </tr>
+                <tr>
+                  <td class="col-sticky">Unlimited MP3 / WAV / FLAC / M4A / MP4 Playback</td>
+                  <td><span class="cmp-amber">5 Songs</span></td>
+                  <td><span class="cmp-amber">5 Songs</span></td>
+                  <td><span class="cmp-ok">✓ Included</span></td>
+                  <td class="col-popular"><span class="cmp-ok">✓ Included</span></td>
+                  <td class="col-ult"><span class="cmp-ok">✓ Included</span></td>
+                </tr>
+                <tr>
+                  <td class="col-sticky">Offline Neural 6-Stem AI (<code>htdemucs_6s.onnx</code>) &amp; 6-Ch Mixer</td>
+                  <td><span class="cmp-amber">5 Songs</span></td>
+                  <td><span class="cmp-amber">5 Songs</span></td>
+                  <td><span class="cmp-ok">✓ In-App</span></td>
+                  <td class="col-popular"><span class="cmp-ok">✓ In-App</span></td>
+                  <td class="col-ult"><span class="cmp-ok">✓ In-App + Export</span></td>
+                </tr>
+                <tr>
+                  <td class="col-sticky">HWID-Encrypted <code>.swkstem</code> Cache Protection</td>
+                  <td><span class="cmp-ok">✓ Included</span></td>
+                  <td><span class="cmp-ok">✓ Included</span></td>
+                  <td><span class="cmp-ok">✓ Included</span></td>
+                  <td class="col-popular"><span class="cmp-ok">✓ Included</span></td>
+                  <td class="col-ult"><span class="cmp-ok">✓ Included</span></td>
+                </tr>
+
+                <!-- Group 4: Lyrics, ChordPro & Studio Exports -->
+                <tr class="group-row">
+                  <td colspan="6">4. Lyrics, ChordPro &amp; Studio Exports</td>
+                </tr>
+                <tr>
+                  <td class="col-sticky">Embedded KAR / ChordPro Auto-Transpose</td>
+                  <td><span class="cmp-ok">✓ Included</span></td>
+                  <td><span class="cmp-ok">✓ Included</span></td>
+                  <td><span class="cmp-ok">✓ Included</span></td>
+                  <td class="col-popular"><span class="cmp-ok">✓ Included</span></td>
+                  <td class="col-ult"><span class="cmp-ok">✓ Included</span></td>
+                </tr>
+                <tr>
+                  <td class="col-sticky"><strong>Online Auto-Search (<code>lrclib.net</code>), Local <code>.LRC</code>/<code>.TXT</code> Import &amp; Offline Persistence</strong></td>
+                  <td><span class="cmp-no">—</span></td>
+                  <td><span class="cmp-no">—</span></td>
+                  <td><span class="cmp-no">—</span></td>
+                  <td class="col-popular"><span class="cmp-ok">✓ Lifetime</span></td>
+                  <td class="col-ult"><span class="cmp-ok">✓ Included</span></td>
+                </tr>
+                <tr>
+                  <td class="col-sticky"><strong>Save 6-Stems Folder</strong> (Unencrypted WAVs)</td>
+                  <td><span class="cmp-no">—</span></td>
+                  <td><span class="cmp-no">—</span></td>
+                  <td><span class="cmp-no">—</span></td>
+                  <td class="col-popular"><span class="cmp-no">—</span></td>
+                  <td class="col-ult"><span class="cmp-ok">✓ 20 / 60 / Unlimited</span></td>
+                </tr>
+                <tr>
+                  <td class="col-sticky"><strong>Export Custom Minus-One Mix</strong> (WAV / MP3)</td>
+                  <td><span class="cmp-no">—</span></td>
+                  <td><span class="cmp-no">—</span></td>
+                  <td><span class="cmp-no">—</span></td>
+                  <td class="col-popular"><span class="cmp-no">—</span></td>
+                  <td class="col-ult"><span class="cmp-ok">✓ 20 / 60 / Unlimited</span></td>
+                </tr>
+                <tr>
+                  <td class="col-sticky"><strong>Batch Setlist Pre-Split &amp; Desktop-to-Tablet Wi-Fi Stem Sync</strong></td>
+                  <td><span class="cmp-no">—</span></td>
+                  <td><span class="cmp-no">—</span></td>
+                  <td><span class="cmp-no">—</span></td>
+                  <td class="col-popular"><span class="cmp-no">—</span></td>
+                  <td class="col-ult"><span class="cmp-ok">✓ Included</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
       <!-- Dedicated Callout for Existing MIDI Pro (RM50) Holders -->
       <div class="upgrade-callout glass-surface">
         <div class="upgrade-callout-copy">

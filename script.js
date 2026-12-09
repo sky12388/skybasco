@@ -574,3 +574,22 @@ document.querySelectorAll(".copy-cli-btn").forEach((btn) => {
 })();
 
 
+
+// === Interactive 4-Tier Comparison Matrix Toggle (Expanded >= 900px, Collapsible on Mobile) ===
+(function () {
+  const btn = document.getElementById("compareMatrixToggle");
+  const panel = document.getElementById("compareMatrixPanel");
+  if (!btn || !panel) return;
+
+  const setExpanded = (expanded) => {
+    btn.setAttribute("aria-expanded", expanded ? "true" : "false");
+    panel.classList.toggle("is-collapsed", !expanded);
+  };
+
+  setExpanded(window.innerWidth >= 900);
+
+  btn.addEventListener("click", () => {
+    const isExpanded = btn.getAttribute("aria-expanded") === "true";
+    setExpanded(!isExpanded);
+  });
+})();
