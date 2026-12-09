@@ -568,20 +568,6 @@ document.querySelectorAll(".copy-cli-btn").forEach((btn) => {
     setTimeout(() => el.remove(), 860);
   }
 
-  // Inject mini 3-bar RGB equalizer & floating note hover on every top navbar link
-  document.querySelectorAll(".nav-links a").forEach((link) => {
-    const eq = document.createElement("span");
-    eq.className = "nav-eq-bars";
-    eq.setAttribute("aria-hidden", "true");
-    eq.innerHTML = "<i></i><i></i><i></i>";
-    link.appendChild(eq);
-
-    link.addEventListener("mouseenter", () => {
-      const rect = link.getBoundingClientRect();
-      spawnFloatingNote(Math.round(rect.left + rect.width / 2 - 6), Math.round(rect.top - 2));
-    });
-  });
-
   if (!isFinePointer || reducedMotion) return;
 
   document.body.classList.add("swk-music-cursor");
