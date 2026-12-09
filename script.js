@@ -308,25 +308,25 @@ document.querySelectorAll(".copy-cli-btn").forEach((btn) => {
       tierText: "Upgrade from MIDI Pro (SWK1-STD) to MP3 Pro (SWK1-PRO)",
     },
     mp3_ultimate_1m: {
-      badge: "TIER 4 • MP3 ULTIMATE (1-MONTH PASS)",
-      title: "Request MP3 Ultimate — 1 Month (MYR 49.00)",
-      subject: "Request MP3 Ultimate Pass - 1 Month (RM49)",
+      badge: "MONTHLY SUBSCRIPTION • MP3 ULTIMATE (1-MONTH PASS)",
+      title: "Request MP3 Ultimate — 1 Month (MYR 49 / mo)",
+      subject: "Request MP3 Ultimate Pass - 1 Month (RM49/mo)",
       amount: "MYR 49.00",
-      tierText: "MP3 Ultimate 1-Month Pass (30 Days • 50 songs/mo fair-use — SWK1-ULT-...)",
+      tierText: "MP3 Ultimate 1-Month Pass (30 Days • up to 20 exported songs/mo — SWK1-ULT-...)",
     },
     mp3_ultimate_3m: {
-      badge: "TIER 4 • MP3 ULTIMATE (3-MONTH PASS)",
+      badge: "MONTHLY SUBSCRIPTION • MP3 ULTIMATE (3-MONTH PASS)",
       title: "Request MP3 Ultimate — 3 Months (MYR 129.00)",
       subject: "Request MP3 Ultimate Pass - 3 Months (RM129)",
       amount: "MYR 129.00",
-      tierText: "MP3 Ultimate 3-Month Pass (90 Days • 50 songs/mo fair-use — SWK1-ULT-...)",
+      tierText: "MP3 Ultimate 3-Month Pass (90 Days • up to 60 exported songs/mo — SWK1-ULT-...)",
     },
     mp3_ultimate_12m: {
-      badge: "TIER 4 • MP3 ULTIMATE (12-MONTH PASS • SAVE 32%)",
+      badge: "STUDIO SUBSCRIPTION • MP3 ULTIMATE (12-MONTH PASS • UNLIMITED)",
       title: "Request MP3 Ultimate — 12 Months (MYR 399.00)",
       subject: "Request MP3 Ultimate Pass - 12 Months (RM399)",
       amount: "MYR 399.00",
-      tierText: "MP3 Ultimate 12-Month Pass (365 Days • 50 songs/mo fair-use — SWK1-ULT-...)",
+      tierText: "MP3 Ultimate 12-Month Pass (365 Days • Unlimited studio exports — SWK1-ULT-...)",
     },
   };
 

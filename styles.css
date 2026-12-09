@@ -2112,6 +2112,71 @@ a {
   color: #a5f3fc;
 }
 
+.tier-pill-lifetime {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(52, 211, 153, 0.55);
+  color: #a7f3d0;
+}
+
+.tier-card-title {
+  margin: 10px 0 4px;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.pricing-card-ult-wide {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 24px;
+  align-items: center;
+  padding: 26px;
+}
+
+.ult-wide-title {
+  margin: 10px 0 6px;
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: #fff;
+}
+
+.ult-per-mo {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fde68a;
+  letter-spacing: 0;
+}
+
+.ult-allowance-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.ult-allowance-pill {
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.78rem;
+  color: #e2e8f0;
+}
+
+.ult-allowance-pill-gold {
+  background: rgba(250, 204, 21, 0.14);
+  border-color: rgba(250, 204, 21, 0.5);
+  color: #fef08a;
+}
+
+@media (max-width: 960px) {
+  .pricing-card-ult-wide {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+}
+
 @media (max-width: 1180px) {
   .pricing-grid-4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));

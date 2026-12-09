@@ -584,11 +584,12 @@
         </p>
       </div>
 
-      <!-- Side-by-Side 4-Tier Pricing Cards -->
-      <div class="pricing-grid pricing-grid-4">
+      <!-- Top Row: 3 One-Off Lifetime Licenses (Pay Once Forever) -->
+      <div class="pricing-grid pricing-grid-3">
         <article class="pricing-card glass-surface rgb-border-subtle">
           <div class="pricing-head">
-            <span class="tier-pill">TIER 1 • MIDI PRO</span>
+            <span class="tier-pill tier-pill-lifetime">ONE-OFF LIFETIME • PAY ONCE</span>
+            <h3 class="tier-card-title">MIDI Pro</h3>
             <div class="price-row">
               <span class="price-val">MYR 50.00</span>
               <span class="price-note">one-off lifetime</span>
@@ -615,7 +616,8 @@
 
         <article class="pricing-card glass-surface rgb-border-subtle">
           <div class="pricing-head">
-            <span class="tier-pill tier-pill-pro">TIER 2 • MP3 PRO</span>
+            <span class="tier-pill tier-pill-lifetime">ONE-OFF LIFETIME • PAY ONCE</span>
+            <h3 class="tier-card-title">MP3 Pro</h3>
             <div class="price-row">
               <span class="price-val">MYR 100.00</span>
               <span class="price-note">one-off lifetime (RM50 top-up for MIDI Pro)</span>
@@ -628,7 +630,7 @@
             <li>✓ <strong>Unlimited In-App 6-Stem AI Splitting</strong> (Neural ONNX)</li>
             <li>✓ <strong>Dynamic 6-Channel Live Stage Mixer</strong> with Vocal Guide sync</li>
             <li>✓ Key prefix <code>SWK1-PRO-...</code> • Works 100% offline forever</li>
-            <li style="opacity:0.65;">• Upgrade to <strong>MP3 Pro Plus</strong> anytime (+RM50 Top-Up)</li>
+            <li style="opacity:0.7;">• Upgrade to <strong>MP3 Pro Plus</strong> anytime (+RM50 Top-Up)</li>
           </ul>
           <button
             type="button"
@@ -642,12 +644,13 @@
 
         <article class="pricing-card pricing-card-pro glass-surface rgb-frame">
           <div class="pricing-head">
-            <span class="tier-pill tier-pill-proplus">★ MOST POPULAR FOR SINGERS • TIER 3</span>
+            <span class="tier-pill tier-pill-proplus">★ MOST POPULAR • ONE-OFF LIFETIME • PAY ONCE</span>
+            <h3 class="tier-card-title">MP3 Pro Plus</h3>
             <div class="price-row">
               <span class="price-val rgb-text">MYR 150.00</span>
               <span class="price-note">one-off lifetime (RM50 top-up from MP3 Pro)</span>
             </div>
-            <p class="muted"><strong>MP3 Pro Plus:</strong> Auto-Search, Import &amp; Save Time-Synced Lyrics (<code>.lrc</code>).</p>
+            <p class="muted">For singers &amp; live hosts: Auto-Search, Import &amp; Save Time-Synced Lyrics (<code>.lrc</code>).</p>
           </div>
           <ul class="pricing-list">
             <li>✓ <strong>Everything in MP3 Pro Lifetime</strong> permanently</li>
@@ -666,41 +669,51 @@
             <span class="arrow">→</span>
           </button>
         </article>
+      </div>
 
-        <article class="pricing-card pricing-card-ult glass-surface rgb-border-subtle">
-          <div class="pricing-head">
-            <span class="tier-pill tier-pill-ult">TIER 4 • MP3 ULTIMATE • PRO EXPORT</span>
-            <div class="price-row">
-              <span class="price-val" style="color:#facc15;">MYR 49</span>
-              <span class="price-note">/ month • or RM129/3mo • RM399/yr</span>
-            </div>
-            <p class="muted">For pro bands, karaoke studios &amp; power users exporting stems.</p>
+      <!-- Dedicated Wide Studio & Export Subscription Card Underneath -->
+      <article class="pricing-card pricing-card-ult pricing-card-ult-wide glass-surface rgb-border-subtle">
+        <div class="ult-wide-left">
+          <span class="tier-pill tier-pill-ult">MONTHLY SUBSCRIPTION • MYR 49 / MONTH</span>
+          <h3 class="ult-wide-title">MP3 Ultimate — Studio &amp; Export Pass</h3>
+          <div class="price-row ult-price-inline">
+            <span class="price-val" style="color:#facc15;">MYR 49 <span class="ult-per-mo">/ month</span></span>
+            <span class="price-note">or <strong>RM129 / 3 mo</strong> • <strong>RM399 / yr</strong> (Save 32%)</span>
           </div>
-          <ul class="pricing-list">
+          <p class="muted" style="margin-top:6px;">
+            Dedicated recurring studio pass for commercial minus-one creators, bands &amp; sound engineers who need external WAV/MP3 stem exports. Your owned Lifetime key stays in a separate slot and is never lost if a pass expires.
+          </p>
+          <div class="ult-allowance-pills">
+            <span class="ult-allowance-pill"><strong>1-Month (RM49):</strong> Up to 20 exported songs/mo</span>
+            <span class="ult-allowance-pill"><strong>3-Month (RM129):</strong> Up to 60 exported songs/mo</span>
+            <span class="ult-allowance-pill ult-allowance-pill-gold"><strong>12-Month (RM399):</strong> Unlimited studio exports</span>
+          </div>
+        </div>
+
+        <div class="ult-wide-right">
+          <ul class="pricing-list" style="margin:0;">
             <li>✓ <strong>Everything in MP3 Pro Plus</strong> included while active</li>
-            <li>✓ <strong>Save 6-Stems Folder</strong> (export all 6 WAV tracks to disk/USB)</li>
+            <li>✓ <strong>Save 6-Stems Folder</strong> (export all 6 decrypted WAV tracks to disk/USB)</li>
             <li>✓ <strong>Export Custom Minus-One Mix</strong> (transposed WAV &amp; MP3)</li>
-            <li>✓ <strong>Batch Setlist Pre-Split</strong> (sequential background queue)</li>
-            <li>✓ <strong>Desktop-to-Tablet Wi-Fi Stem Sync</strong></li>
-            <li>✓ Fair-use export cap: <strong>50 songs / month</strong></li>
-            <li>✓ Offline pass <code>SWK1-ULT-...</code> • Safely reverts to Lifetime on expiry</li>
+            <li>✓ <strong>Batch Setlist Pre-Split</strong> &amp; <strong>Desktop-to-Tablet Wi-Fi Stem Sync</strong></li>
+            <li>✓ Signed offline pass <code>SWK1-ULT-...</code> • Safely reverts to Lifetime on expiry</li>
           </ul>
-          <div class="ult-cta-group">
+          <div class="ult-cta-group" style="margin-top:14px;">
             <button
               type="button"
               class="btn-ult btn-lg pricing-cta open-unlock-modal"
               data-plan="mp3_ultimate_1m"
             >
-              <span>👑 1-Month Pass (RM49)</span>
+              <span>👑 Subscribe 1-Month Pass (RM49 / mo • 20 songs)</span>
               <span class="arrow">→</span>
             </button>
             <div class="ult-sub-passes">
-              <button type="button" class="mini-btn open-unlock-modal" data-plan="mp3_ultimate_3m">3 Mo • RM129</button>
-              <button type="button" class="mini-btn open-unlock-modal" data-plan="mp3_ultimate_12m">12 Mo • RM399 (Save 32%)</button>
+              <button type="button" class="mini-btn open-unlock-modal" data-plan="mp3_ultimate_3m">3 Mo • RM129 (60 songs/mo)</button>
+              <button type="button" class="mini-btn open-unlock-modal" data-plan="mp3_ultimate_12m">12 Mo • RM399 (Unlimited)</button>
             </div>
           </div>
-        </article>
-      </div>
+        </div>
+      </article>
 
       <!-- Dedicated Callout for Existing MIDI Pro (RM50) Holders -->
       <div class="upgrade-callout glass-surface">
