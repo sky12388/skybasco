@@ -1,5 +1,6 @@
 {
   "version": 1,
   "updated_at": "2026-12-09",
-  "revoked_sha256": []
+  "revoked_sha256": [],
+  "revoked_hwid_sha256": []
 }
