@@ -2097,9 +2097,31 @@ a {
   transform: scaleX(1);
 }
 
-/* 3-Tier Pricing Grid & MP3 Ultimate Styling */
+/* 4-Tier Pricing Grid & MP3 Pro Plus / MP3 Ultimate Styling */
 .pricing-grid-3 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.pricing-grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.tier-pill-proplus {
+  background: rgba(34, 211, 238, 0.2);
+  border-color: rgba(34, 211, 238, 0.65);
+  color: #a5f3fc;
+}
+
+@media (max-width: 1180px) {
+  .pricing-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .pricing-grid-4 {
+    grid-template-columns: 1fr;
+  }
 }
 
 .pricing-card-ult {

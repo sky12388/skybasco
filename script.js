@@ -293,6 +293,13 @@ document.querySelectorAll(".copy-cli-btn").forEach((btn) => {
       amount: "MYR 100.00",
       tierText: "MP3 Pro Full Unlock (MYR 100.00 — SWK1-PRO-...)",
     },
+    mp3_proplus: {
+      badge: "TIER 3 • MP3 PRO PLUS ★ POPULAR FOR SINGERS (MYR 150.00)",
+      title: "Request MP3 Pro Plus Key (MYR 150.00)",
+      subject: "Request Unlock Code - RM150 MP3 Pro Plus",
+      amount: "MYR 150.00",
+      tierText: "MP3 Pro Plus Lifetime — Auto-Synced Lyrics (.lrc) + 6-Stem AI (MYR 150.00 — SWK1-PRP-...)",
+    },
     upgrade_topup: {
       badge: "EXISTING MIDI PRO HOLDERS • MYR 50.00 TOP-UP",
       title: "Upgrade to MP3 Pro (MYR 50.00 Top-Up)",
