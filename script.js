@@ -296,9 +296,30 @@ document.querySelectorAll(".copy-cli-btn").forEach((btn) => {
     upgrade_topup: {
       badge: "EXISTING MIDI PRO HOLDERS • MYR 50.00 TOP-UP",
       title: "Upgrade to MP3 Pro (MYR 50.00 Top-Up)",
-      subject: "Upgrade to MP3 Pro",
+      subject: "Upgrade to MP3 Pro (RM50 Top-Up)",
       amount: "MYR 50.00 Top-Up",
       tierText: "Upgrade from MIDI Pro (SWK1-STD) to MP3 Pro (SWK1-PRO)",
+    },
+    mp3_ultimate_1m: {
+      badge: "TIER 3 • MP3 ULTIMATE (1-MONTH PASS)",
+      title: "Request MP3 Ultimate — 1 Month (MYR 29.00)",
+      subject: "Request MP3 Ultimate Pass - 1 Month (RM29)",
+      amount: "MYR 29.00",
+      tierText: "MP3 Ultimate 1-Month Pass (30 Days — SWK1-ULT-...)",
+    },
+    mp3_ultimate_3m: {
+      badge: "TIER 3 • MP3 ULTIMATE (3-MONTH PASS)",
+      title: "Request MP3 Ultimate — 3 Months (MYR 79.00)",
+      subject: "Request MP3 Ultimate Pass - 3 Months (RM79)",
+      amount: "MYR 79.00",
+      tierText: "MP3 Ultimate 3-Month Pass (90 Days — SWK1-ULT-...)",
+    },
+    mp3_ultimate_12m: {
+      badge: "TIER 3 • MP3 ULTIMATE (12-MONTH PASS • SAVE 28%)",
+      title: "Request MP3 Ultimate — 12 Months (MYR 249.00)",
+      subject: "Request MP3 Ultimate Pass - 12 Months (RM249)",
+      amount: "MYR 249.00",
+      tierText: "MP3 Ultimate 12-Month Pass (365 Days — SWK1-ULT-...)",
     },
   };
 

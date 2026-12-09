@@ -2077,3 +2077,61 @@ a {
 .nav-links a:focus-visible::before {
   transform: scaleX(1);
 }
+
+/* 3-Tier Pricing Grid & MP3 Ultimate Styling */
+.pricing-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.pricing-card-ult {
+  border-color: rgba(250, 204, 21, 0.45);
+  box-shadow: 0 12px 36px rgba(250, 204, 21, 0.12);
+}
+
+.tier-pill-ult {
+  background: rgba(250, 204, 21, 0.18);
+  border-color: rgba(250, 204, 21, 0.55);
+  color: #fde047;
+}
+
+.btn-ult {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 20px;
+  border-radius: 14px;
+  border: none;
+  font-weight: 800;
+  font-size: 0.94rem;
+  font-family: inherit;
+  cursor: pointer;
+  color: #060913;
+  background: linear-gradient(90deg, #facc15, #fb923c);
+  box-shadow: 0 8px 24px rgba(250, 204, 21, 0.28);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.btn-ult:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+.ult-cta-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.ult-sub-passes {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 6px;
+}
+
+@media (max-width: 1020px) {
+  .pricing-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
