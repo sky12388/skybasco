@@ -6,7 +6,7 @@ set -euo pipefail
 
 VERSION="1.3.4"
 REPO="sky12388/skybasco"
-DEB_URL="https://github.com/${REPO}/releases/download/v${VERSION}/SkyBasco_${VERSION}_amd64.deb"
+DEB_URL="https://skybasco.smartassist.asia/SkyBasco_${VERSION}_amd64.deb"
 
 echo "============================================================"
 echo "  ♫ SkyWalkerBasco v${VERSION} — CLI Installer"
@@ -53,7 +53,7 @@ case "$OS" in
     ;;
   *)
     echo "Unsupported OS: ${OS}. For Windows 10/11, download the .exe installer from:"
-    echo "  https://github.com/${REPO}/releases/download/v${VERSION}/SkyBasco_${VERSION}_x64-setup.exe"
+    echo "  https://skybasco.smartassist.asia/SkyBasco_${VERSION}_x64-setup.exe"
     exit 1
     ;;
 esac
