@@ -173,7 +173,7 @@ setInterval(() => {
   });
 }, 75);
 
-// Interactive 6-Stem MP3 Channel Strip Mockup (Spotlight Section)
+// Interactive 16-Channel Stage MIDI Mixer &amp; Vocal Reducer (Spotlight Section)
 const stemMockupStrips = document.getElementById("stemMockupStrips");
 if (stemMockupStrips) {
   const stemsDemo = [
@@ -298,7 +298,7 @@ document.querySelectorAll(".copy-cli-btn").forEach((btn) => {
       title: "Request MP3 Pro Plus Key (MYR 150.00)",
       subject: "Request Unlock Code - RM150 MP3 Pro Plus",
       amount: "MYR 150.00",
-      tierText: "MP3 Pro Plus Lifetime — Auto-Synced Lyrics (.lrc) + 6-Stem AI (MYR 150.00 — SWK1-PRP-...)",
+      tierText: "MP3 Pro Plus Lifetime — Auto-Synced Lyrics (.lrc) + Live Vocal Reducer DSP (MYR 150.00 — SWK1-PRP-...)",
     },
     upgrade_topup: {
       badge: "EXISTING MIDI PRO HOLDERS • MYR 50.00 TOP-UP",
