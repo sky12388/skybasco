@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SkyBasco — Stage-Grade Karaoke &amp; MIDI Player | Sky Walker Consortium</title>
-  <meta name="description" content="SkyBasco is the modern cross-platform successor to VanBasco's Karaoke Player. Built in Rust + Tauri v2 with Live Vocal Reducer DSP, 16-Channel Stage MIDI Mixer, Studio 10-Band DSP, smooth teleprompter lyrics, Multi-Singer Profiles, and Skywalker RGB Glassmorphism." />
+  <meta name="description" content="SkyBasco is the modern cross-platform successor to VanBasco's Karaoke Player. Built in Rust + Tauri v2 with Live Vocal Reducer DSP, 16-Channel Stage MIDI Mixer, Studio 10-Band DSP, smooth teleprompter lyrics, and Skywalker RGB Glassmorphism." />
   <link rel="canonical" href="https://skybasco.smartassist.asia/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://skybasco.smartassist.asia/" />
@@ -292,7 +292,7 @@
           <ul class="plat-list">
             <li>Dedicated 10″–14.6″ Stage Tablet Cockpit (Landscape Split-Pane &amp; Portrait Mic-Stand)</li>
             <li>Native Oboe low-latency audio &amp; auto-extracted <code>TimGM6mb.sf2</code> SoundFont</li>
-            <li>1-Scan QR Auto-Connect (Bluetooth BLE Primary + Wi-Fi Multi-Tablet) &amp; Foot Pedal</li>
+            <li>1-Scan QR Auto-Connect (Bluetooth BLE Primary + Wi-Fi Multi-Tablet)</li>
             <li>16KB page-aligned <code>arm64-v8a</code> APK • Android 10–16</li>
           </ul>
         </div>
@@ -525,7 +525,7 @@
               </ul>
             </li>
             <li>
-              <strong>Singer Profiles &amp; Bluetooth Foot Pedals:</strong> Create Guest or PIN-protected profiles to remember per-song <strong>Key Transpose</strong>, <strong>Tempo</strong>, and <strong>Vocal Guide</strong> state. Supports class-compliant USB-C audio interfaces and Bluetooth HID pedals (AirTurn, PageFlip, Donner).
+              <strong>Stage Profiles &amp; USB-C Audio:</strong> Remember per-song <strong>Key Transpose</strong>, <strong>Tempo</strong>, and <strong>Vocal Guide</strong> state. Supports class-compliant USB-C audio interfaces.
             </li>
           </ul>
         </article>
@@ -630,6 +630,24 @@
       </div>
 
       <!-- Top Row: 3 One-Off Lifetime Licenses (Pay Once Forever) -->
+      <div id="mobile-license" class="glass-surface rgb-border-subtle" style="margin-top: 1.5rem; padding: 1.25rem; border-radius: 14px;">
+        <div class="pricing-head" style="margin-bottom: 0.5rem;">
+          <h3 class="tier-card-title">📱 Android Stage Lite Pro — RM30 (One-Time Lifetime Unlock)</h3>
+          <p class="cli-hint" style="margin: 0.25rem 0;">Unlocks unlimited MP3/MP4 playback, LRCLIB synced lyrics, 16-channel MIDI mute, and PIN stage lock on your Android tablet/phone (`SWK1-AND-...`).</p>
+          <p class="cli-hint" id="mobile-hwid-note" style="margin: 0.25rem 0; color: #00FFC8;"></p>
+        </div>
+      </div>
+      <script>
+        (function(){
+          var p = new URLSearchParams(window.location.search);
+          var h = p.get('hwid');
+          if (h) {
+            var el = document.getElementById('mobile-hwid-note');
+            if (el) el.textContent = 'Detected Device HWID: ' + h;
+          }
+        })();
+      </script>
+
       <div class="pricing-grid pricing-grid-3">
         <article class="pricing-card glass-surface rgb-border-subtle">
           <div class="pricing-head">
@@ -645,8 +663,8 @@
             <li>✓ Unlimited <code>.mid</code>, <code>.kar</code>, <code>.rmi</code> playback &amp; SoundFonts</li>
             <li>✓ Unlimited <strong>Batch MIDI &rarr; Enhanced 320kbps MP3 Export</strong></li>
             <li>✓ 16-Channel Stage MIDI Mixer, 10-Band DSP &amp; Stage SFX</li>
-            <li>✓ Multi-Singer Profiles, ChordPro &amp; 1-Scan QR Stage Sync</li>
-            <li>✓ Bluetooth HID Foot Pedals &amp; Stage Tablet Cockpit</li>
+            <li>✓ Stage Profiles, ChordPro &amp; 1-Scan QR Stage Sync</li>
+            <li>✓ Stage Tablet Cockpit &amp; PIN Lock</li>
             <li>• Includes <strong>3-Song MP3 &amp; Live Vocal Reducer DSP Trial Quota</strong></li>
             <li>• Upgrade to MP3 Pro anytime (<strong>MYR 50.00 Top-Up</strong>)</li>
           </ul>
@@ -892,7 +910,7 @@
                   <td class="col-ult"><span class="cmp-ok">✓ Included</span></td>
                 </tr>
                 <tr>
-                  <td class="col-sticky">Multi-Singer Profiles (PIN Lock) <span class="plat-tag universal" style="margin-left:6px;margin-top:0;font-size:0.62rem;">Desktop PC</span></td>
+                  <td class="col-sticky">Stage Profiles (PIN Lock) <span class="plat-tag universal" style="margin-left:6px;margin-top:0;font-size:0.62rem;">Desktop PC</span></td>
                   <td><span class="cmp-ok">✓ Included</span></td>
                   <td><span class="cmp-ok">✓ Included</span></td>
                   <td><span class="cmp-ok">✓ Included</span></td>
@@ -916,7 +934,7 @@
                   <td class="col-ult"><span class="cmp-ok">✓ Included</span></td>
                 </tr>
                 <tr>
-                  <td class="col-sticky">Bluetooth HID Foot Pedals (AirTurn / PageFlip) <span class="plat-tag universal" style="margin-left:6px;margin-top:0;font-size:0.62rem;">Desktop PC</span></td>
+                  <td class="col-sticky">Stage Keyboard Shortcuts <span class="plat-tag universal" style="margin-left:6px;margin-top:0;font-size:0.62rem;">Desktop PC</span></td>
                   <td><span class="cmp-ok">✓ Included</span></td>
                   <td><span class="cmp-ok">✓ Included</span></td>
                   <td><span class="cmp-ok">✓ Included</span></td>
@@ -924,7 +942,7 @@
                   <td class="col-ult"><span class="cmp-ok">✓ Included</span></td>
                 </tr>
                 <tr>
-                  <td class="col-sticky"><strong>1-Click TikTok Live Mode</strong> (9:16 + Chroma Key) <span class="plat-tag universal" style="margin-left:6px;margin-top:0;font-size:0.62rem;">Desktop PC</span></td>
+                  <td class="col-sticky"><strong>Portrait Stage Mode</strong> (9:16 Teleprompter) <span class="plat-tag universal" style="margin-left:6px;margin-top:0;font-size:0.62rem;">Desktop PC</span></td>
                   <td><span class="cmp-ok">✓ Included</span></td>
                   <td><span class="cmp-ok">✓ Included</span></td>
                   <td><span class="cmp-ok">✓ Included</span></td>
@@ -1159,7 +1177,7 @@
         <span class="section-eyebrow">BUILT WITH REAL MUSICIANS</span>
         <h2 class="section-title">Feature Requests &amp; Stage Suggestions</h2>
         <p class="section-sub">
-          Have an idea for a new stage tool, foot pedal shortcut, mixer control, or tablet feature? Send it directly to the SkyBasco dev team — we read every message.
+          Have an idea for a new stage tool, mixer control, or tablet feature? Send it directly to the SkyBasco dev team — we read every message.
         </p>
       </div>
 
